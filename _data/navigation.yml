@@ -1,0 +1,10 @@
+# Order of the links in the top menu. Remove a block to hide a tab.
+main:
+  - title: "About"
+    url: /
+
+  - title: "Projects"
+    url: /projects/
+
+  - title: "Publications"
+    url: /publications/

@@ -1,0 +1,14 @@
+---
+layout: archive
+title: "Projects"
+permalink: /projects/
+author_profile: true
+---
+
+{% include base_path %}
+
+<p>Selected projects, each with what the problem was, what I did, and the result.</p>
+
+{% for post in site.projects %}
+  {% include archive-single.html %}
+{% endfor %}
