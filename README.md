@@ -17,7 +17,7 @@ The earlier hand-written version is kept in the repository's git history.
 | Research page (blurb + publications list) | `_pages/research.html`         |
 | A project                        | `_projects/NN-name.md` (one file each)  |
 | A publication                    | `_publications/YYYY-MM-DD-name.md`      |
-| Profile photo                    | replace `images/profile.jpg` (square, ~600x600 px, face centred; the sidebar shows it as a circle) |
+| Profile photo                    | replace `images/profile.jpg` (portrait 4:5, e.g. 640x800 px, head and shoulders; the sidebar shows it as a rounded rectangle) |
 | CV download button               | upload `files/CV.pdf` (button appears automatically) |
 
 ## Editing without installing anything
