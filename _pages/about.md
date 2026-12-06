@@ -14,7 +14,7 @@ redirect_from:
 <p><a class="btn btn--primary" href="{{ cv_pdf.path | relative_url }}"><i class="fas fa-file-pdf" aria-hidden="true"></i> Download full CV (PDF)</a></p>
 {% endif %}
 
-Hi, I'm **Du-Chin (Steven) Liu**, a mechanical engineer working at the intersection of physics, computation, and innovation. [Write 2-3 sentences: your research background, the skills you bring, and the kind of role you are looking for.]
+Hi, I'm **Du-Chin (Steven) Liu**, a mechanical engineer. [Write 2-3 sentences: your research background, the skills you bring, and the kind of role you are looking for.]
 
 Experience
 ======
@@ -36,6 +36,6 @@ Selected projects
   <li><a href="{{ project.url | relative_url }}">{{ project.title }}</a></li>
 {% endfor %}</ul>
 
-Publications
+Research
 ======
-See the [Publications](/publications/) page or my [Google Scholar profile]({{ site.author.googlescholar }}){:target="_blank" rel="noopener noreferrer"}.
+See the [Research](/research/) page or my [Google Scholar profile]({{ site.author.googlescholar }}){:target="_blank" rel="noopener noreferrer"}.

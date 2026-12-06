@@ -10,9 +10,10 @@ The earlier hand-written version is kept in the repository's git history.
 | To change...                     | Edit this file                          |
 |----------------------------------|-----------------------------------------|
 | Name, sidebar (location, LinkedIn, Scholar link), site title | `_config.yml` (top of file) |
-| Email shown in the sidebar       | `email_reversed` in `_config.yml` - type your address **backwards** (`a@b.com` becomes `moc.b@a`). The page shows your address and links it with mailto:, but the HTML source only contains the reversed text, so scrapers that just read HTML do not get it |
+| Email shown in the sidebar       | `email_reversed` in `_config.yml` - type your address **backwards** (`a@b.com` becomes `moc.b@a`). The page shows your address as plain text, but the HTML source only contains the reversed text, so scrapers that just read HTML do not get it |
 | Top menu tabs                    | `_data/navigation.yml`                  |
-| About + CV (one page)            | `_pages/about.md`                       |
+| Home page (About + CV)           | `_pages/about.md`                       |
+| Research page (blurb + publications list) | `_pages/research.html`         |
 | A project                        | `_projects/NN-name.md` (one file each)  |
 | A publication                    | `_publications/YYYY-MM-DD-name.md`      |
 | Profile photo                    | replace `images/profile.png`            |

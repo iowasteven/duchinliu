@@ -12,17 +12,10 @@ const MERMAID_URL = "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.mi
 // Detect OS/browser preference
 const browserPref = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-// Determine the computed theme, which can be "dark" or "light".
+// Dark mode is switched off on this site: the theme is always "light", whatever the OS/browser
+// preference or an older saved choice says.
 function determineComputedTheme() {
-  // Determine the expected state of the theme toggle, which can be "dark", "light", or default "system"
-  let themeSetting = localStorage.getItem("theme");
-  themeSetting = (themeSetting != "dark" && themeSetting != "light" && themeSetting != "system") ? "system" : themeSetting;
-
-  // Return the setting if set, or use the browser preference
-  if (themeSetting != "system") {
-    return themeSetting;
-  }
-  return browserPref ? "dark" : "light";
+  return "light";
 }
 
 // Set the theme on page load or when explicitly called. Without an argument the
@@ -151,17 +144,8 @@ $(document).ready(function () {
   const scssLarge = 925;          // pixels, from /_sass/_themes.scss
   const scssMastheadHeight = 70;  // pixels, from the current theme (e.g., /_sass/theme/_default.scss)
 
-  // If the user hasn't chosen a theme, follow the OS preference
-  setTheme();
-  window.matchMedia('(prefers-color-scheme: dark)')
-        .addEventListener("change", (e) => {
-          if (!localStorage.getItem("theme")) {
-            setTheme(e.matches ? "dark" : "light");
-          }
-        });
-
-  // Enable the theme toggle
-  $('#theme-toggle').on('click', toggleTheme);
+  // Dark mode is switched off: always the light theme (there is no toggle button any more)
+  setTheme("light");
 
   // Enable the sticky footer
   var bumpIt = function () {
@@ -194,16 +178,15 @@ $(document).ready(function () {
 
 });
 
-// Contact e-mail: the HTML only contains the address written BACKWARDS (data-r). When the page loads, the
-// browser reverses it, shows it as the link text and makes it a mailto: link. The plain address is never in the
-// page source, so scrapers that only read HTML do not get it.
+// Contact e-mail, shown as plain text (not a link). The HTML only contains the address written BACKWARDS
+// (data-r); when the page loads the browser reverses it and writes it into the page. The plain address is never in
+// the page source, so scrapers that only read HTML do not get it.
 (function () {
   function show() {
-    var links = document.querySelectorAll(".obf-email");
-    for (var i = 0; i < links.length; i++) {
-      var address = links[i].getAttribute("data-r").split("").reverse().join("");
-      links[i].href = "mailto:" + address;
-      var label = links[i].querySelector(".obf-email-text");
+    var items = document.querySelectorAll(".obf-email");
+    for (var i = 0; i < items.length; i++) {
+      var address = items[i].getAttribute("data-r").split("").reverse().join("");
+      var label = items[i].querySelector(".obf-email-text");
       if (label) { label.textContent = address; }
     }
   }
