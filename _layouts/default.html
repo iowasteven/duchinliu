@@ -18,6 +18,16 @@ layout: compress
 
     {{ content }}
 
+    <!-- Simple footer: copyright on the left, e-mail (plain text, shown by script from the reversed address) on the right -->
+    <div class="site-footer" role="contentinfo">
+      <div class="site-footer__wrap">
+        <div class="site-footer__inner">
+          <span class="site-footer__copy">&copy; {{ site.time | date: '%Y' }} {{ site.author.name | default: site.title }}</span>
+          {% if site.author.email_reversed %}<span class="site-footer__email obf-email" data-r="{{ site.author.email_reversed }}"><span class="obf-email-text"></span></span>{% endif %}
+        </div>
+      </div>
+    </div>
+
     {% include scripts.html %}
 
   </body>
