@@ -1,6 +1,5 @@
 ---
 permalink: /
-title: "About me"
 author_profile: true
 redirect_from:
   - /about/
@@ -9,33 +8,29 @@ redirect_from:
   - /resume/
 ---
 
-{% assign cv_pdf = site.static_files | where: "path", "/files/CV.pdf" | first %}
-{% if cv_pdf %}
-<p><a class="btn btn--primary" href="{{ cv_pdf.path | relative_url }}"><i class="fas fa-file-pdf" aria-hidden="true"></i> Download full CV (PDF)</a></p>
-{% endif %}
+Hi! I'm a Ph.D. student in Mechanical Engineering at the University of Iowa. My research focuses on **vehicle dynamics and surrogate tire–soil modeling for off-road vehicle mobility**. Before my Ph.D., I worked on robotic manipulation, finite element analysis, and suspension and gearbox design.
 
-Hi, I'm **Du-Chin (Steven) Liu**, a mechanical engineer. [Write 2-3 sentences: your research background, the skills you bring, and the kind of role you are looking for.]
-
-Experience
-======
-* **[Job title]**, [Organization], [Start] to [End]
-  * [What you did, with numbers where possible. Link the matching project, e.g. [Example project](/projects/01-example-project/).]
+* **Ph.D. research:** full-vehicle multibody dynamics simulation, neural-network tire–soil contact models (300× faster than high-fidelity single-tire simulation), and simulation-to-test correlation.
+* **Past experience:** robotic-arm control, finite element analysis of vehicle components, and suspension, steering, and gearbox design for a Formula SAE team.
 
 Education
 ======
-* Ph.D. in [Field], University of Iowa, [Year]
-* [Previous degree], [University], [Year]
+* **University of Iowa**, Iowa City, IA
+  * Ph.D. in Mechanical Engineering, Aug 2024 – Expected Jul 2027
+  * M.S. in Mechanical Engineering, Aug 2024 – Jun 2026
+* **National Yang Ming Chiao Tung University (NYCU)**, Hsinchu, Taiwan
+  * Graduate studies in Robotics, Sep 2023 – Jun 2024
+* **National Cheng Kung University (NCKU)**, Tainan, Taiwan
+  * B.S. in Mechanical Engineering, Sep 2018 – Jan 2023
 
 Skills
 ======
-* **[Category]** - [skills, comma-separated]
+* **Mechanical design / dynamics:** suspension and steering, packaging, tire dynamics, drawings and GD&T
+* **Simulation:** ADAMS/Car, CarSim, Project Chrono, Simpack, MotionView
+* **CAD / CAE:** CATIA, Creo (Pro/E), SolidWorks, NX, Abaqus, Ansys
+* **Programming / data analysis:** Python, MATLAB, Simulink, ROS/ROS2, Fortran, C++
 
-Selected projects
-======
-<ul>{% for project in site.projects %}
-  <li><a href="{{ project.url | relative_url }}">{{ project.title }}</a></li>
-{% endfor %}</ul>
-
-Research
-======
-See the [Research](/research/) page or my [Google Scholar profile]({{ site.author.googlescholar }}){:target="_blank" rel="noopener noreferrer"}.
+<div class="resume-cta" markdown="0">
+  <p><strong>Come check my resume!</strong></p>
+  <p><a class="btn btn--primary" href="/files/Du-Chin_Liu_Resume.pdf" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-pdf" aria-hidden="true"></i> View my resume (PDF)</a></p>
+</div>

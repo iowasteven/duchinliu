@@ -18,7 +18,7 @@ The earlier hand-written version is kept in the repository's git history.
 | A project                        | `_projects/NN-name.md` (one file each)  |
 | A publication                    | `_publications/YYYY-MM-DD-name.md`      |
 | Profile photo                    | replace `images/profile.jpg` (portrait 4:5, e.g. 640x800 px, head and shoulders; the sidebar shows it as a rounded rectangle) |
-| CV download button               | upload `files/CV.pdf` (button appears automatically) |
+| Resume (PDF) and its button      | replace `files/Du-Chin_Liu_Resume.pdf` (keep the same file name); the button is at the bottom of `_pages/about.md`. Note: anything in the PDF (phone, email) is public |
 
 ## Editing without installing anything
 
