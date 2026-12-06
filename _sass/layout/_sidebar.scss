@@ -158,6 +158,7 @@
   img {
     max-width: 175px;
     border-radius: 50%;
+    border: 1px solid var(--global-border-color);   /* the photo has a white background: keep the circle visible on every screen size */
 
     @include breakpoint($large) {
       padding: 5px;
@@ -215,6 +216,28 @@
 
   @include breakpoint($large) {
     margin-top: 10px;
+    margin-bottom: 20px;
+  }
+}
+
+/* Job title + motto: the title is plain text, the motto is italic with a thin accent bar, so it reads as a
+   personal statement under the title instead of a second job title. */
+.author__bio--with-motto {
+  @include breakpoint($large) {
+    margin-bottom: 8px;
+  }
+}
+
+.author__motto {
+  margin: 4px 0 0;
+  padding-left: 9px;
+  border-left: 3px solid var(--global-link-color);
+  font-style: italic;
+  line-height: 1.35;
+  text-wrap: balance;   /* if it wraps, make both lines about equally long (no single-word second line) */
+
+  @include breakpoint($large) {
+    margin-top: 0;
     margin-bottom: 20px;
   }
 }

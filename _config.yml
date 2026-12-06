@@ -23,10 +23,11 @@ repository               : "iowasteven/duchinliu"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "profile.png"
+  avatar           : "profile.jpg"
   name             : "Du-Chin (Steven) Liu"
   pronouns         : # example: "she/her"  
-  bio              : "Mechanical Engineer\nZealously explore dynamics solutions"   # \n = line break
+  bio              : "Mechanical Engineer"                       # job title (first line in the sidebar)
+  motto            : "Zealously explore dynamics solutions"      # shown below the title in its own style (italic + accent bar); delete this line to hide it
   location         : "Iowa City, IA"
   employer         : "University of Iowa"
   uri              : # URL
