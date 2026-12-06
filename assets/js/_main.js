@@ -194,12 +194,18 @@ $(document).ready(function () {
 
 });
 
-// Contact e-mail: the address is stored backwards in the page and only turned into a mailto: link
-// when a real visitor hovers, focuses, touches or clicks the "Email" item, so simple scrapers never see it.
+// Contact e-mail: the HTML only contains the address written BACKWARDS (data-r). When the page loads, the
+// browser reverses it, shows it as the link text and makes it a mailto: link. The plain address is never in the
+// page source, so scrapers that only read HTML do not get it.
 (function () {
-  function arm(el) { el.href = "mailto:" + el.getAttribute("data-r").split("").reverse().join(""); }
-  function find(e) { return e.target && e.target.closest ? e.target.closest(".obf-email") : null; }
-  ["mouseover", "focusin", "touchstart", "click"].forEach(function (type) {
-    document.addEventListener(type, function (e) { var el = find(e); if (el) { arm(el); } }, { passive: true });
-  });
+  function show() {
+    var links = document.querySelectorAll(".obf-email");
+    for (var i = 0; i < links.length; i++) {
+      var address = links[i].getAttribute("data-r").split("").reverse().join("");
+      links[i].href = "mailto:" + address;
+      var label = links[i].querySelector(".obf-email-text");
+      if (label) { label.textContent = address; }
+    }
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", show); } else { show(); }
 })();

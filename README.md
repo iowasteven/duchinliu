@@ -10,7 +10,7 @@ The earlier hand-written version is kept in the repository's git history.
 | To change...                     | Edit this file                          |
 |----------------------------------|-----------------------------------------|
 | Name, sidebar (location, LinkedIn, Scholar link), site title | `_config.yml` (top of file) |
-| Email shown in the sidebar       | `email_reversed` in `_config.yml` - type your address **backwards** (`a@b.com` becomes `moc.b@a`). Visitors still get a normal mailto: link; scrapers only see the reversed text |
+| Email shown in the sidebar       | `email_reversed` in `_config.yml` - type your address **backwards** (`a@b.com` becomes `moc.b@a`). The page shows your address and links it with mailto:, but the HTML source only contains the reversed text, so scrapers that just read HTML do not get it |
 | Top menu tabs                    | `_data/navigation.yml`                  |
 | About + CV (one page)            | `_pages/about.md`                       |
 | A project                        | `_projects/NN-name.md` (one file each)  |

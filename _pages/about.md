@@ -38,4 +38,4 @@ Selected projects
 
 Publications
 ======
-See the [Publications](/publications/) page or my [Google Scholar profile]({{ site.author.googlescholar }}).
+See the [Publications](/publications/) page or my [Google Scholar profile]({{ site.author.googlescholar }}){:target="_blank" rel="noopener noreferrer"}.
