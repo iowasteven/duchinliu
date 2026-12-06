@@ -7,40 +7,297 @@ redirect_from:
   - /publications/
 ---
 
-<p>[Write 2-3 sentences about your research: the problems you study and the methods you use.]</p>
+<div class="research">
 
-<h2>Publications</h2>
+<p class="research__intro">My Ph.D. research builds a <strong>fast, accurate tire&ndash;soil contact model</strong> for off-road vehicles on deformable terrain, and uses it to test autonomous navigation in simulation. A neural network learns the contact stresses from high-fidelity soil simulations, so full-vehicle runs that used to take hours finish in minutes.</p>
 
+<ul class="research__stats">
+  <li><span class="research__stat-num">3.9 h &rarr; 3.4 s</span><span class="research__stat-label">single-tire simulation: high-fidelity soil model vs. proposed model</span></li>
+  <li><span class="research__stat-num">68 &rarr; 6 min</span><span class="research__stat-label">neural-network training time, pointwise vs. adaptive-function model</span></li>
+  <li><span class="research__stat-num">5.4 h &rarr; 24 min</span><span class="research__stat-label">full-vehicle simulation (93% less time)</span></li>
+</ul>
+
+<nav class="research__nav" aria-label="Research sections">
+  <a href="#motivation">1&ensp;Motivation</a>
+  <a href="#grid-model">2&ensp;Grid-based model</a>
+  <a href="#speed-up">3&ensp;Speed-up</a>
+  <a href="#open-loop">4&ensp;Open-loop validation</a>
+  <a href="#closed-loop">5&ensp;Closed-loop simulation</a>
+  <a href="#summary">6&ensp;Summary</a>
+  <a href="#publications">Publications</a>
+</nav>
+
+<p class="research__hint">Click any figure to enlarge it. Sections marked &ldquo;More&rdquo; are optional details.</p>
+
+<section class="research__section" id="motivation">
+<h2><span class="research__num">1</span> Motivation &amp; Purpose</h2>
+<p class="research__lead">Autonomous off-road vehicles must be tested on soft soil, but the two classes of tire&ndash;soil models available today sit at opposite ends of a trade-off.</p>
+
+<figure class="rfig">
+  <a class="rzoom" href="/images/research/s1_ct_vs_st.webp"><img src="/images/research/s1_ct_vs_st.webp" width="1600" height="767" loading="lazy" alt="Comparison table of high-fidelity complex terramechanics models and classical semi-empirical simple terramechanics models"></a>
+  <figcaption><strong>Complex terramechanics (CT)</strong> models simulate the soil itself (finite element, discrete element, particle methods) and are accurate but very slow. <strong>Simple terramechanics (ST)</strong> models use semi-empirical pressure&ndash;sinkage curves and are fast, but can mislead near mobility limits.</figcaption>
+</figure>
+
+<p class="research__question"><span>Research question</span>Can the computationally cheaper ST model be fused with the high-fidelity CT model to enable accurate, quick simulation-based assessment of autonomous mobility systems?</p>
+
+<figure class="rfig">
+  <a class="rzoom" href="/images/research/s1_hybrid.webp"><img src="/images/research/s1_hybrid.webp" width="1600" height="755" loading="lazy" alt="Proposed hybrid terramechanics model combining the CT model and the ST model"></a>
+  <figcaption><strong>Proposed approach:</strong> a hybrid model. The fast ST-style tire kinematics are kept, while a neural network trained on CT simulation results supplies the transient normal and shear contact stresses.</figcaption>
+</figure>
+
+<details class="rmore">
+  <summary>More: soil flow in the slip velocity, and field vs. simulated hill climb</summary>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/research/s1_soilflow.webp"><img src="/images/research/s1_soilflow.webp" width="1600" height="755" loading="lazy" alt="Slip velocity defined as tire surface velocity minus soil surface velocity"></a>
+    <figcaption>The slip velocity at each contact point is the tire-surface velocity minus the velocity of the flowing soil surface &mdash; an effect classical ST models ignore.</figcaption>
+  </figure>
+  <div class="rpair">
+    <figure class="rvid">
+      <video controls preload="none" playsinline poster="/files/research/hillclimb-field.jpg" width="960" height="540"><source src="/files/research/hillclimb-field.mp4" type="video/mp4"></video>
+      <figcaption>Variable hill-climb field test (NATO NG-NRMM CDT).</figcaption>
+    </figure>
+    <figure class="rvid">
+      <video controls preload="none" playsinline poster="/files/research/hillclimb-sim.jpg" width="960" height="536"><source src="/files/research/hillclimb-sim.mp4" type="video/mp4"></video>
+      <figcaption>The corresponding simulation.</figcaption>
+    </figure>
+  </div>
+</details>
+</section>
+
+<section class="research__section" id="grid-model">
+<h2><span class="research__num">2</span> Grid-Based Data-Driven Transient Contact Model</h2>
+<p class="research__lead">The tire&ndash;soil contact patch is mapped onto a grid, and a neural network predicts the transient contact stresses at the active grid points, learned from high-fidelity soil simulations (material point method, MPM).</p>
+
+<figure class="rfig rfig--narrow">
+  <a class="rzoom" href="/images/research/s2_grid.webp"><img src="/images/research/s2_grid.webp" width="1267" height="1245" loading="lazy" alt="Contact grid mapped onto the triangulated contact patch, with active grid points along circular contact lines"></a>
+  <figcaption>The triangulated contact data from the CT simulation are mapped onto a contact grid in the tire&rsquo;s circumferential and lateral directions; only the active grid points carry stresses.</figcaption>
+</figure>
+
+<figure class="rfig">
+  <a class="rzoom" href="/images/research/s2_pred14.webp"><img src="/images/research/s2_pred14.webp" width="1600" height="755" loading="lazy" alt="Predicted traction coefficient, sinkage, contact stress and slip velocity compared with the MPM CT model at 14 kN"></a>
+  <figcaption><strong>Prediction at an unseen load.</strong> Trained on 9 kN and 19 kN simulations, the model predicts the 14 kN case (traction, sinkage, contact stress and slip velocity) close to the CT model, in <strong>1.6 min instead of 7.1 h</strong> (with a larger time step).</figcaption>
+</figure>
+
+<div class="rpair">
+  <figure class="rvid">
+    <video controls preload="none" playsinline poster="/files/research/cornering-mpm-ct.jpg" width="960" height="540"><source src="/files/research/cornering-mpm-ct.mp4" type="video/mp4"></video>
+    <figcaption>Cornering, high-fidelity MPM CT model.</figcaption>
+  </figure>
+  <figure class="rvid">
+    <video controls preload="none" playsinline poster="/files/research/cornering-proposed.jpg" width="960" height="528"><source src="/files/research/cornering-proposed.mp4" type="video/mp4"></video>
+    <figcaption>Cornering, proposed model: contact stresses on the grid.</figcaption>
+  </figure>
+</div>
+
+<details class="rmore">
+  <summary>More: contact kinematics, training simulations, and cornering results</summary>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/research/s2_contact_kinematics.webp"><img src="/images/research/s2_contact_kinematics.webp" width="1600" height="605" loading="lazy" alt="Contact kinematics of the tire and soil and the triangulated contact patch"></a>
+    <figcaption>The compact ST contact kinematics are generalized to handle non-uniform, transient stress distributions over the tire geometry.</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/research/s2_mpm_setup.webp"><img src="/images/research/s2_mpm_setup.webp" width="1600" height="755" loading="lazy" alt="MPM CT soil model with a rigid tire and the resulting traction coefficient and sinkage curves for several vertical loads"></a>
+    <figcaption>Training data: single-tire MPM simulations in which the slip ratio is ramped from 0 to 100% at several vertical loads (9, 14 and 19 kN shown).</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/research/s2_pred_cornering.webp"><img src="/images/research/s2_pred_cornering.webp" width="1600" height="755" loading="lazy" alt="Tire forces and soil sinkage in a cornering case, proposed model versus MPM CT model"></a>
+    <figcaption>Cornering: tire forces and soil sinkage of the proposed model follow the MPM CT result.</figcaption>
+  </figure>
+</details>
+</section>
+
+<section class="research__section" id="speed-up">
+<h2><span class="research__num">3</span> Further Speed-Up: Adaptive Piecewise Function</h2>
+<p class="research__lead">The first grid model needs hundreds of neural-network evaluations per contact patch at every time step. Replacing the pointwise stresses with a <strong>piecewise function whose few control points are predicted by the network</strong> needs only one evaluation per patch.</p>
+
+<figure class="rfig">
+  <a class="rzoom" href="/images/research/s3_piecewise.webp"><img src="/images/research/s3_piecewise.webp" width="1600" height="800" loading="lazy" alt="Pointwise neural-network stress evaluation compared with the adaptive piecewise function with neural-network control points"></a>
+  <figcaption><strong>Left:</strong> pointwise model, one evaluation per grid point and a large training set. <strong>Right:</strong> adaptive function; the network learns only the locations and values of a few control points, which makes training faster and more robust.</figcaption>
+</figure>
+
+<figure class="rfig">
+  <a class="rzoom" href="/images/research/s3_predict14.webp"><img src="/images/research/s3_predict14.webp" width="1600" height="755" loading="lazy" alt="Predicted traction, sinkage and contact stress at 14 kN with the adaptive function model, with computational time comparison"></a>
+  <figcaption><strong>Same accuracy, far cheaper.</strong> Trained on 11 kN and 17 kN cases and predicting 14 kN: training time drops from 68 to 6 min, and simulating the single tire takes 3.4 s instead of 3.9 h for the MPM CT model (99% less; real-time factor 0.58).</figcaption>
+</figure>
+
+<details class="rmore">
+  <summary>More: soil eruption under heavy load, and how training scales</summary>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/research/s3_eruption.webp"><img src="/images/research/s3_eruption.webp" width="1600" height="755" loading="lazy" alt="Soil eruption effect and the proposed transfer of contact stresses to the leading grid points"></a>
+    <figcaption>Under heavy wheel load the top soil is forced upward (&ldquo;soil eruption&rdquo;). Ignoring it underestimates rolling resistance, so the stresses it causes are transferred to the leading grid points.</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/research/s3_eruption_mpm.webp"><img src="/images/research/s3_eruption_mpm.webp" width="1600" height="755" loading="lazy" alt="Traction force with and without the soil eruption correction compared with the MPM CT model"></a>
+    <figcaption>Considering soil eruption brings the traction force of the model closer to the MPM CT ground truth.</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/research/s3_training_chart.webp"><img src="/images/research/s3_training_chart.webp" width="1600" height="755" loading="lazy" alt="Training time versus number of training scenarios for the pointwise and the piecewise models"></a>
+    <figcaption>Training time grows quickly with the number of training scenarios for the pointwise model but stays small for the piecewise model.</figcaption>
+  </figure>
+</details>
+</section>
+
+<section class="research__section" id="open-loop">
+<h2><span class="research__num">4</span> Full-Vehicle Open-Loop Validation</h2>
+<p class="research__lead">Four tire&ndash;soil models, one per wheel, are co-simulated with a full MRZR vehicle model in Chrono::Vehicle. The soil is calibrated from laboratory tests, and the simulated vehicle is compared with field-test data of an autonomous MRZR provided by Prof. Ersal&rsquo;s group at the University of Michigan.</p>
+
+<figure class="rfig">
+  <a class="rzoom" href="/images/research/s4_soilcal.webp"><img src="/images/research/s4_soilcal.webp" width="1600" height="755" loading="lazy" alt="Laboratory soil tests, soil sampling at the test site, and the calibrated MPM soil compared with test data"></a>
+  <figcaption><strong>Soil calibration.</strong> Soil from the test site was characterized with laboratory compression, pressure&ndash;sinkage and shear tests (by Dr. Wasfy, AScience); the MPM soil parameters (e.g., cohesion 13 kPa, friction angle 26&deg;) were then fitted to reproduce the test data.</figcaption>
+</figure>
+
+<figure class="rfig">
+  <a class="rzoom" href="/images/research/s4_validation.webp"><img src="/images/research/s4_validation.webp" width="1600" height="755" loading="lazy" alt="Field test vehicle, trajectories and steering inputs of Case A and Case B, and measured versus simulated lateral velocity and yaw rate"></a>
+  <figcaption>The measured steering inputs of two field runs (Case A: baseline MPC; Case B: terrain-aware MPC) drive the simulation open-loop. Case A is used for training and Case B is predicted; simulated lateral velocity and yaw rate follow the test data.</figcaption>
+</figure>
+
+<figure class="rfig">
+  <a class="rzoom" href="/images/research/s4_caseb.webp"><img src="/images/research/s4_caseb.webp" width="1600" height="755" loading="lazy" alt="Case B prediction: vehicle lateral velocity, yaw rate and tire forces compared with test data, with computational time"></a>
+  <figcaption><strong>Case B prediction:</strong> vehicle response and tire forces versus test data. The simulation takes <strong>24 min instead of 5.4 h</strong> with the MPM CT model (93% reduction), which makes many closed-loop virtual test runs practical.</figcaption>
+</figure>
+
+<details class="rmore">
+  <summary>More: co-simulation framework, field-test and simulation videos, and an earlier simulation-to-simulation study</summary>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/research/s4_chrono.webp"><img src="/images/research/s4_chrono.webp" width="1600" height="755" loading="lazy" alt="Co-simulation of the Chrono vehicle model with four modularized tire-soil models"></a>
+    <figcaption>The CT-ST model is modularized and coupled to Chrono::Vehicle through a co-simulation API, with MPI-parallel tire&ndash;soil subsystems. The framework lets local path planners for next-generation combat vehicles be evaluated on deformable terrain.</figcaption>
+  </figure>
+  <div class="rpair">
+    <figure class="rvid">
+      <video controls preload="none" playsinline poster="/files/research/field-test-drone.jpg" width="960" height="540"><source src="/files/research/field-test-drone.mp4" type="video/mp4"></video>
+      <figcaption>Field test of the autonomous MRZR (University of Michigan).</figcaption>
+    </figure>
+    <figure class="rvid">
+      <video controls preload="none" playsinline poster="/files/research/case-b-sim.jpg" width="960" height="540"><source src="/files/research/case-b-sim.mp4" type="video/mp4"></video>
+      <figcaption>Simulation, Case B.</figcaption>
+    </figure>
+  </div>
+  <p class="research__sub">Earlier study: train on the first 40 m of a run, predict the rest (two scenarios; 5.4 h with the MPM CT model vs. 25 min, 92% reduction).</p>
+  <div class="rpair">
+    <figure class="rfig"><a class="rzoom" href="/images/research/s4_scenario_a.webp"><img src="/images/research/s4_scenario_a.webp" width="1600" height="841" loading="lazy" alt="Scenario A: tire forces, vehicle trajectory and yaw rate for the MPM CT model and the proposed model"></a><figcaption>Scenario A.</figcaption></figure>
+    <figure class="rfig"><a class="rzoom" href="/images/research/s4_scenario_b.webp"><img src="/images/research/s4_scenario_b.webp" width="1600" height="841" loading="lazy" alt="Scenario B: tire forces, vehicle trajectory and yaw rate for the MPM CT model and the proposed model"></a><figcaption>Scenario B.</figcaption></figure>
+  </div>
+</details>
+</section>
+
+<section class="research__section" id="closed-loop">
+<h2><span class="research__num">5</span> Closed-Loop Simulation with the UMich MPC</h2>
+<p class="research__lead">The validated model becomes the &ldquo;plant&rdquo; of a virtual test platform. A GPU-based model-predictive controller (MPC) developed at the University of Michigan plans the path and sends steering and speed commands; the vehicle responds on simulated deformable terrain. The two programs run as separate processes and exchange vehicle states and commands over ROS2.</p>
+
+<figure class="rfig">
+  <a class="rzoom" href="/images/research/s5_platform_a.webp"><img src="/images/research/s5_platform_a.webp" width="1600" height="811" loading="lazy" alt="Virtual testing platform: MPC path planner, ROS2 middleware and the high-fidelity Chrono plant with CT-ST tire-soil models"></a>
+  <figcaption><strong>Virtual testing platform.</strong> The planner uses a 6-DOF vehicle prediction model with GPU sampling-based trajectory optimization (Baxter et al., 2026). The plant is the validated Chrono MRZR with the CT-ST deformable-terrain model.</figcaption>
+</figure>
+
+<figure class="rfig">
+  <a class="rzoom" href="/images/research/s5_rigid_vs_def.webp"><img src="/images/research/s5_rigid_vs_def.webp" width="1600" height="790" loading="lazy" alt="Trajectory, steering angle, yaw angle and yaw rate of the same MPC on rigid ground and on deformable terrain at 9 m/s"></a>
+  <figcaption><strong>Same controller, different ground.</strong> At 9 m/s, driving around two obstacles to a goal, the vehicle on deformable terrain shows a smaller, delayed yaw response than on rigid ground (dashed boxes). A rigid-ground assumption therefore does not represent closed-loop navigation performance on deformable terrain.</figcaption>
+</figure>
+
+<div class="rpair">
+  <figure class="rvid">
+    <video controls preload="none" playsinline poster="/files/research/nav-rigid-ground.jpg" width="960" height="536"><source src="/files/research/nav-rigid-ground.mp4" type="video/mp4"></video>
+    <figcaption>Rigid ground, 9 m/s.</figcaption>
+  </figure>
+  <figure class="rvid">
+    <video controls preload="none" playsinline poster="/files/research/nav-deformable.jpg" width="960" height="536"><source src="/files/research/nav-deformable.mp4" type="video/mp4"></video>
+    <figcaption>Deformable terrain, 9 m/s.</figcaption>
+  </figure>
+</div>
+
+<details class="rmore">
+  <summary>More: why virtual testing, scenario, MPC algorithm, results at three speeds, and implementation details</summary>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/research/s5_need.webp"><img src="/images/research/s5_need.webp" width="1600" height="755" loading="lazy" alt="Why virtual testing that considers deformable terrain is required"></a>
+    <figcaption>Physical vehicle tests are costly and cannot safely cover many scenarios, and rigid-ground simulation can be overly optimistic about navigation near mobility limits.</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/research/s5_scenario.webp"><img src="/images/research/s5_scenario.webp" width="1600" height="755" loading="lazy" alt="Test scenario with two obstacles and a goal, plant model and MPC settings"></a>
+    <figcaption>Scenario: two circular obstacles (5 m radius) and a goal; constant target speeds of 8, 9 and 10 m/s. The MPC (6-DOF model on rigid ground, 4 s horizon, update every 0.1 s) is the same in all runs.</figcaption>
+  </figure>
+  <div class="rpair rpair--tall">
+    <figure class="rfig">
+      <a class="rzoom" href="/images/research/s5_mpc.webp"><img src="/images/research/s5_mpc.webp" width="1093" height="1177" loading="lazy" alt="Six-step MPC loop: receive state, sample control sequences, predict trajectories on GPU, evaluate cost, select, apply and replan"></a>
+      <figcaption>Every 0.1 s the MPC solves a 4 s control problem by sampling many steering sequences and simulating them in parallel on the GPU.</figcaption>
+    </figure>
+    <figure class="rfig">
+      <a class="rzoom" href="/images/research/s5_ensemble.webp"><img src="/images/research/s5_ensemble.webp" width="1600" height="755" loading="lazy" alt="6-DOF vehicle prediction model and trajectory ensemble evaluated in parallel"></a>
+      <figcaption>6-DOF prediction model and the trajectory ensemble; the minimum-cost sequence is applied (rigid ground assumed, no tire&ndash;soil interaction).</figcaption>
+    </figure>
+  </div>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/research/s5_platform_b.webp"><img src="/images/research/s5_platform_b.webp" width="1600" height="755" loading="lazy" alt="ROS2 communication between the MPC node and the Chrono plant, with message definitions"></a>
+    <figcaption>ROS2 interface: the plant publishes 13 vehicle states every 0.1 s; the MPC returns a steering command and a speed reference. Chrono waits for each command (synchronous loop).</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/research/s5_results.webp"><img src="/images/research/s5_results.webp" width="1600" height="755" loading="lazy" alt="Vehicle trajectory, steering command and vehicle response on deformable terrain at 8, 9 and 10 m/s"></a>
+    <figcaption>Deformable terrain at constant target speeds of 8, 9 and 10 m/s: trajectory, steering command and vehicle response.</figcaption>
+  </figure>
+  <figure class="rvid rvid--single">
+    <video controls preload="none" playsinline poster="/files/research/nav-trajectories.jpg" width="960" height="320"><source src="/files/research/nav-trajectories.mp4" type="video/mp4"></video>
+    <figcaption>Trajectories at 8, 9 and 10 m/s.</figcaption>
+  </figure>
+  <p class="research__sub">Implementation details of the ROS2&ndash;CUDA MPC node: start-up sequence (left) and control loop (right).</p>
+  <div class="rpair rpair--tall">
+    <figure class="rfig"><a class="rzoom" href="/images/research/s5_node_init.webp"><img src="/images/research/s5_node_init.webp" width="816" height="1033" loading="lazy" alt="Initialization flowchart of the CUDA MPC ROS2 node"></a><figcaption>Initialization.</figcaption></figure>
+    <figure class="rfig"><a class="rzoom" href="/images/research/s5_node_loop.webp"><img src="/images/research/s5_node_loop.webp" width="753" height="858" loading="lazy" alt="Control-loop flowchart of the CUDA MPC ROS2 node"></a><figcaption>Control loop.</figcaption></figure>
+  </div>
+</details>
+</section>
+
+<section class="research__section" id="summary">
+<h2><span class="research__num">6</span> Summary</h2>
+<ul class="research__summary">
+  <li><strong>Hybrid CT&ndash;ST model.</strong> A neural network learns transient contact stresses from high-fidelity soil simulations and supplies them to fast ST-style kinematics.</li>
+  <li><strong>Adaptive piecewise function.</strong> Predicting a few control points instead of every grid point cut single-tire simulation from 3.9 h to 3.4 s and training from 68 to 6 min.</li>
+  <li><strong>Full-vehicle validation.</strong> With laboratory-calibrated soil, the model predicts the vehicle response of field tests, in 24 min instead of 5.4 h.</li>
+  <li><strong>Closed-loop virtual testing.</strong> Coupled with the UMich MPC, it shows that rigid-ground simulation misses the response of the vehicle on deformable terrain.</li>
+</ul>
+</section>
+
+<section class="research__section" id="publications">
+<h2>Publications &amp; Presentations</h2>
+<ol class="research__pubs">
+  <li>D.-C. Liu, K. Yamashita, P. Jayakumar, J. Yang, and H. Sugiyama, &ldquo;Grid-Based Data-Driven Transient Tire&ndash;Soil Contact Model Bridging Computational and Classical Terramechanics Models,&rdquo; <em>ASME Journal of Computational and Nonlinear Dynamics</em>, 21(1), 011007, 2026. <a href="https://doi.org/10.1115/1.4069963" target="_blank" rel="noopener noreferrer">doi:10.1115/1.4069963</a></li>
+  <li>K. Homma, D.-C. Liu, T. Ersal, P. Jayakumar, J. Yang, and H. Sugiyama, &ldquo;Transient Tire-Soil Contact Model Using Enhanced Grid-Based Data-Driven Approach for Virtual Testing of Off-Road Mobility Systems,&rdquo; <em>Multibody System Dynamics</em>, 68, 861&ndash;893, 2026. <a href="https://doi.org/10.1007/s11044-026-10196-z" target="_blank" rel="noopener noreferrer">doi:10.1007/s11044-026-10196-z</a></li>
+</ol>
+<h3 class="research__h3">Presentations</h3>
+<ul class="research__pubs">
+  <li>ARC Annual Program Review, June 2026</li>
+  <li>ASME IDETC-CIE, Anaheim, August 2025</li>
+  <li>ARC Annual Program Review, June 2025</li>
+</ul>
 {% if site.author.googlescholar %}
-  <div class="wordwrap">{% if site.publications.size > 0 %}You can also find my articles on{% else %}My articles are listed on{% endif %} <a href="{{site.author.googlescholar}}" target="_blank" rel="noopener noreferrer">my Google Scholar profile</a>.</div>
+<p>Also listed on <a href="{{ site.author.googlescholar }}" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>
 {% endif %}
+</section>
 
-{% include base_path %}
+</div>
 
-{% if site.publications.size == 0 %}{% unless site.author.googlescholar %}
-  <p>Publications will be listed here.</p>
-{% endunless %}{% endif %}
+<div class="rlightbox" id="rlightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+  <button type="button" class="rlightbox__close" aria-label="Close">&times;</button>
+  <img alt="">
+</div>
 
-<!-- New style rendering if publication categories are defined -->
-{% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
-    {% endfor %}
-  {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
-{% endif %}
-
-
-
+<script>
+(function () {
+  var box = document.getElementById('rlightbox');
+  if (!box) { return; }
+  var big = box.querySelector('img');
+  function close() { box.hidden = true; big.removeAttribute('src'); document.body.style.overflow = ''; }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a.rzoom') : null;
+    if (a) {
+      e.preventDefault();
+      var img = a.querySelector('img');
+      big.src = a.getAttribute('href');
+      big.alt = img ? img.alt : '';
+      box.hidden = false;
+      document.body.style.overflow = 'hidden';
+      return;
+    }
+    if (!box.hidden && (e.target === box || e.target === big || (e.target.className || '').indexOf('rlightbox__close') > -1)) { close(); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) { close(); } });
+})();
+</script>

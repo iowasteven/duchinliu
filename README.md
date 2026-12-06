@@ -14,7 +14,7 @@ The earlier hand-written version is kept in the repository's git history.
 | Top menu tabs                    | `_data/navigation.yml`                  |
 | Footer (copyright + email)       | `_layouts/default.html` (bottom) and `_sass/layout/_footer.scss`; name and email come from `_config.yml` |
 | Home page (About + CV)           | `_pages/about.md`                       |
-| Research page (blurb + publications list) | `_pages/research.html`         |
+| Research page (story: motivation → model → speed-up → validation → closed loop; publications) | `_pages/research.html` (text), `_sass/layout/_research.scss` (style); figures in `images/research/`, videos + posters in `files/research/` |
 | A project                        | `_projects/NN-name.md` (one file each)  |
 | A publication                    | `_publications/YYYY-MM-DD-name.md`      |
 | Profile photo                    | replace `images/profile.jpg` (portrait 4:5, e.g. 640x800 px, head and shoulders; the sidebar shows it as a rounded rectangle) |
