@@ -34,7 +34,7 @@ redirect_from:
 <p class="research__lead">Autonomous off-road vehicles must be tested on soft soil, but the two classes of tire&ndash;soil models available today sit at opposite ends of a trade-off.</p>
 
 <figure class="rfig">
-  <a class="rzoom" href="/images/research/s1_ct_vs_st.webp"><img src="/images/research/s1_ct_vs_st.webp" width="1600" height="767" loading="lazy" alt="Comparison table of high-fidelity complex terramechanics models and classical semi-empirical simple terramechanics models"></a>
+  <a class="rzoom" href="/images/research/s1_ct_vs_st.webp"><img src="/images/research/s1_ct_vs_st.webp" width="1600" height="811" loading="lazy" alt="Comparison table of high-fidelity complex terramechanics models and classical semi-empirical simple terramechanics models"></a>
   <figcaption><strong>Complex terramechanics (CT)</strong> models simulate the soil itself (finite element, discrete element, particle methods) and are accurate but very slow. <strong>Simple terramechanics (ST)</strong> models use semi-empirical pressure&ndash;sinkage curves and are fast, but can mislead near mobility limits.</figcaption>
 </figure>
 
@@ -126,12 +126,12 @@ redirect_from:
 </figure>
 
 <figure class="rfig">
-  <a class="rzoom" href="/images/research/s4_validation.webp"><img src="/images/research/s4_validation.webp" width="1600" height="755" loading="lazy" alt="Field test vehicle, trajectories and steering inputs of Case A and Case B, and measured versus simulated lateral velocity and yaw rate"></a>
+  <a class="rzoom" href="/images/research/s4_validation.webp"><img src="/images/research/s4_validation.webp" width="1600" height="797" loading="lazy" alt="Field test vehicle, trajectories and steering inputs of Case A and Case B, and measured versus simulated lateral velocity and yaw rate"></a>
   <figcaption>The measured steering inputs of two field runs (Case A: baseline MPC; Case B: terrain-aware MPC) drive the simulation open-loop. Case A is used for training and Case B is predicted; simulated lateral velocity and yaw rate follow the test data.</figcaption>
 </figure>
 
 <figure class="rfig">
-  <a class="rzoom" href="/images/research/s4_caseb.webp"><img src="/images/research/s4_caseb.webp" width="1600" height="755" loading="lazy" alt="Case B prediction: vehicle lateral velocity, yaw rate and tire forces compared with test data, with computational time"></a>
+  <a class="rzoom" href="/images/research/s4_caseb.webp"><img src="/images/research/s4_caseb.webp" width="1600" height="781" loading="lazy" alt="Case B prediction: vehicle lateral velocity, yaw rate and tire forces compared with test data, with computational time"></a>
   <figcaption><strong>Case B prediction:</strong> vehicle response and tire forces versus test data. The simulation takes <strong>24 min instead of 5.4 h</strong> with the MPM CT model (93% reduction), which makes many closed-loop virtual test runs practical.</figcaption>
 </figure>
 
@@ -170,14 +170,10 @@ redirect_from:
 </div>
 
 <details class="rmore">
-  <summary>More: scenario and MPC algorithm</summary>
+  <summary>More: test scenario</summary>
   <figure class="rfig">
     <a class="rzoom" href="/images/research/s5_scenario.webp"><img src="/images/research/s5_scenario.webp" width="1600" height="755" loading="lazy" alt="Test scenario with two obstacles and a goal, plant model and MPC settings"></a>
     <figcaption>Scenario: two circular obstacles (5 m radius) and a goal; constant target speeds of 8, 9 and 10 m/s. The MPC (6-DOF model on rigid ground, 4 s horizon, update every 0.1 s) is the same in all runs.</figcaption>
-  </figure>
-  <figure class="rfig rfig--narrow">
-    <a class="rzoom" href="/images/research/s5_mpc.webp"><img src="/images/research/s5_mpc.webp" width="1093" height="1177" loading="lazy" alt="Six-step MPC loop: receive state, sample control sequences, predict trajectories on GPU, evaluate cost, select, apply and replan"></a>
-    <figcaption>Every 0.1 s the MPC solves a 4 s control problem by sampling many steering sequences and simulating them in parallel on the GPU.</figcaption>
   </figure>
 </details>
 </section>
