@@ -170,7 +170,7 @@ redirect_from:
 </div>
 
 <details class="rmore">
-  <summary>More: scenario, MPC algorithm, and results at three speeds</summary>
+  <summary>More: scenario and MPC algorithm</summary>
   <figure class="rfig">
     <a class="rzoom" href="/images/research/s5_scenario.webp"><img src="/images/research/s5_scenario.webp" width="1600" height="755" loading="lazy" alt="Test scenario with two obstacles and a goal, plant model and MPC settings"></a>
     <figcaption>Scenario: two circular obstacles (5 m radius) and a goal; constant target speeds of 8, 9 and 10 m/s. The MPC (6-DOF model on rigid ground, 4 s horizon, update every 0.1 s) is the same in all runs.</figcaption>
@@ -178,14 +178,6 @@ redirect_from:
   <figure class="rfig rfig--narrow">
     <a class="rzoom" href="/images/research/s5_mpc.webp"><img src="/images/research/s5_mpc.webp" width="1093" height="1177" loading="lazy" alt="Six-step MPC loop: receive state, sample control sequences, predict trajectories on GPU, evaluate cost, select, apply and replan"></a>
     <figcaption>Every 0.1 s the MPC solves a 4 s control problem by sampling many steering sequences and simulating them in parallel on the GPU.</figcaption>
-  </figure>
-  <figure class="rfig">
-    <a class="rzoom" href="/images/research/s5_results.webp"><img src="/images/research/s5_results.webp" width="1600" height="755" loading="lazy" alt="Vehicle trajectory, steering command and vehicle response on deformable terrain at 8, 9 and 10 m/s"></a>
-    <figcaption>Deformable terrain at constant target speeds of 8, 9 and 10 m/s: trajectory, steering command and vehicle response.</figcaption>
-  </figure>
-  <figure class="rvid rvid--single">
-    <video controls preload="none" playsinline poster="/files/research/nav-trajectories.jpg" width="960" height="320"><source src="/files/research/nav-trajectories.mp4" type="video/mp4"></video>
-    <figcaption>Trajectories at 8, 9 and 10 m/s.</figcaption>
   </figure>
 </details>
 </section>
