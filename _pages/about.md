@@ -18,8 +18,6 @@ Education
 * **University of Iowa**, Iowa City, IA
   * Ph.D. in Mechanical Engineering, Aug 2024 – Expected Jul 2027
   * M.S. in Mechanical Engineering, Aug 2024 – Jun 2026
-* **National Yang Ming Chiao Tung University (NYCU)**, Hsinchu, Taiwan
-  * Graduate studies in Robotics, Sep 2023 – Jun 2024
 * **National Cheng Kung University (NCKU)**, Tainan, Taiwan
   * B.S. in Mechanical Engineering, Sep 2018 – Jan 2023
 
