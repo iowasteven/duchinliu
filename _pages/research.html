@@ -71,11 +71,11 @@ redirect_from:
 
 <div class="rpair">
   <figure class="rvid">
-    <video controls preload="none" playsinline poster="/files/research/cornering-mpm-ct.jpg" width="960" height="540"><source src="/files/research/cornering-mpm-ct.mp4" type="video/mp4"></video>
+    <video controls muted loop playsinline preload="none" data-autoplay poster="/files/research/cornering-mpm-ct.jpg" width="960" height="540"><source src="/files/research/cornering-mpm-ct.mp4" type="video/mp4"></video>
     <figcaption>Cornering, high-fidelity MPM CT model.</figcaption>
   </figure>
   <figure class="rvid">
-    <video controls preload="none" playsinline poster="/files/research/cornering-proposed.jpg" width="960" height="528"><source src="/files/research/cornering-proposed.mp4" type="video/mp4"></video>
+    <video controls muted loop playsinline preload="none" data-autoplay poster="/files/research/cornering-proposed.jpg" width="960" height="528"><source src="/files/research/cornering-proposed.mp4" type="video/mp4"></video>
     <figcaption>Cornering, proposed model: contact stresses on the grid.</figcaption>
   </figure>
 </div>
@@ -160,11 +160,11 @@ redirect_from:
 
 <div class="rpair">
   <figure class="rvid">
-    <video controls preload="none" playsinline poster="/files/research/nav-rigid-ground.jpg" width="960" height="536"><source src="/files/research/nav-rigid-ground.mp4" type="video/mp4"></video>
+    <video controls muted loop playsinline preload="none" data-autoplay poster="/files/research/nav-rigid-ground.jpg" width="960" height="536"><source src="/files/research/nav-rigid-ground.mp4" type="video/mp4"></video>
     <figcaption>Rigid ground, 9 m/s.</figcaption>
   </figure>
   <figure class="rvid">
-    <video controls preload="none" playsinline poster="/files/research/nav-deformable.jpg" width="960" height="536"><source src="/files/research/nav-deformable.mp4" type="video/mp4"></video>
+    <video controls muted loop playsinline preload="none" data-autoplay poster="/files/research/nav-deformable.jpg" width="960" height="536"><source src="/files/research/nav-deformable.mp4" type="video/mp4"></video>
     <figcaption>Deformable terrain, 9 m/s.</figcaption>
   </figure>
 </div>
@@ -232,5 +232,25 @@ redirect_from:
     if (!box.hidden && (e.target === box || e.target === big || (e.target.className || '').indexOf('rlightbox__close') > -1)) { close(); }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) { close(); } });
+})();
+</script>
+
+<script>
+(function () {
+  var vids = document.querySelectorAll('video[data-autoplay]');
+  if (!vids.length || !('IntersectionObserver' in window)) { return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      var v = en.target;
+      if (en.isIntersecting) {
+        v.muted = true;
+        var p = v.play();
+        if (p && p.catch) { p.catch(function () {}); }
+      } else {
+        v.pause();
+      }
+    });
+  }, { threshold: 0.35 });
+  vids.forEach(function (v) { io.observe(v); });
 })();
 </script>
