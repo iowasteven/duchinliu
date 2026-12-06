@@ -195,21 +195,25 @@
   }
 
   .rmore {
-    margin: 0.4em 0 1em;
-    border: 1px solid var(--global-border-color);
-    border-radius: 4px;
+    margin: 0.6em 0 1.2em;
+    border: 2px solid var(--global-link-color);
+    border-radius: 6px;
+    background: #f3f9fb;
 
     > summary {
-      padding: 0.55em 0.9em;
+      padding: 0.65em 0.9em;
       cursor: pointer;
-      font-size: 0.88em;
-      font-weight: 600;
+      font-size: 0.9em;
+      font-weight: 700;
       line-height: 1.4;
-      color: var(--global-link-color);
+      color: #1f6f86;
+      background: #dff0f5;
+      border-radius: 4px;
     }
 
     &[open] > summary {
-      border-bottom: 1px solid var(--global-border-color);
+      border-radius: 4px 4px 0 0;
+      border-bottom: 2px solid var(--global-link-color);
       margin-bottom: 0.9em;
     }
 
