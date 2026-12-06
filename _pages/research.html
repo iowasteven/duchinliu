@@ -60,7 +60,7 @@ redirect_from:
 
 <figure class="rfig rfig--narrow">
   <a class="rzoom" href="/images/research/s2_grid.webp"><img src="/images/research/s2_grid.webp" width="1267" height="1245" loading="lazy" alt="Contact grid mapped onto the triangulated contact patch, with active grid points along circular contact lines"></a>
-  <figcaption>The triangulated contact data from the CT simulation are mapped onto a contact grid in the tire&rsquo;s circumferential and lateral directions; only the active grid points carry stresses.</figcaption>
+  <figcaption>The irregular, triangulated contact stresses from the CT simulation are mapped onto a regular contact grid in the tire&rsquo;s circumferential and lateral directions; only the active grid points carry stresses. This grid is the basis of the proposed model.</figcaption>
 </figure>
 
 
@@ -84,7 +84,7 @@ redirect_from:
   <summary>More: contact kinematics</summary>
   <figure class="rfig">
     <a class="rzoom" href="/images/research/s2_contact_kinematics.webp"><img src="/images/research/s2_contact_kinematics.webp" width="1600" height="755" loading="lazy" alt="Contact kinematics of the tire and soil and the triangulated contact patch"></a>
-    <figcaption>The compact ST contact kinematics are generalized to handle non-uniform, transient stress distributions over the tire geometry; a triangular mesh built from the CT contact points gives the normal and tangential contact stresses.</figcaption>
+    <figcaption>The compact ST contact kinematics are generalized to handle non-uniform, transient stress distributions. The resulting irregular (triangulated) stress distribution is then mapped onto a regular grid, as shown above.</figcaption>
   </figure>
 </details>
 </section>
@@ -100,7 +100,7 @@ redirect_from:
 
 <figure class="rfig">
   <a class="rzoom" href="/images/research/s3_predict14.webp"><img src="/images/research/s3_predict14.webp" width="1600" height="755" loading="lazy" alt="Predicted traction, sinkage and contact stress at 14 kN with the adaptive function model, with computational time comparison"></a>
-  <figcaption><strong>Same accuracy, far cheaper.</strong> Trained on 11 kN and 17 kN cases and predicting 14 kN: training time drops from 68 to 6 min, and simulating the single tire takes 3.4 s instead of 3.9 h for the MPM CT model (99% less; real-time factor 0.58).</figcaption>
+  <figcaption><strong>Traction scenario: same accuracy, far cheaper.</strong> Trained on 11 kN and 17 kN cases and predicting 14 kN: training time drops from 68 to 6 min, and simulating the single tire takes 3.4 s instead of 3.9 h for the MPM CT model (99% less; real-time factor 0.58).</figcaption>
 </figure>
 
 <details class="rmore">
@@ -109,8 +109,8 @@ redirect_from:
     <a class="rzoom" href="/images/research/s3_eruption.webp"><img src="/images/research/s3_eruption.webp" width="1600" height="755" loading="lazy" alt="Soil eruption effect and the proposed transfer of contact stresses to the leading grid points"></a>
     <figcaption>Under heavy wheel load the top soil is forced upward (&ldquo;soil eruption&rdquo;). Ignoring it underestimates rolling resistance, so the stresses it causes are transferred to the leading grid points.</figcaption>
   </figure>
-  <figure class="rfig">
-    <a class="rzoom" href="/images/research/s3_eruption_mpm.webp"><img src="/images/research/s3_eruption_mpm.webp" width="1600" height="755" loading="lazy" alt="Traction force with and without the soil eruption correction compared with the MPM CT model"></a>
+  <figure class="rfig rfig--mid">
+    <a class="rzoom" href="/images/research/s3_eruption_mpm.webp"><img src="/images/research/s3_eruption_mpm.webp" width="1100" height="1129" loading="lazy" alt="Traction force with and without the soil eruption correction compared with the MPM CT model"></a>
     <figcaption>Considering soil eruption brings the traction force of the model closer to the MPM CT ground truth.</figcaption>
   </figure>
 </details>
@@ -175,16 +175,10 @@ redirect_from:
     <a class="rzoom" href="/images/research/s5_scenario.webp"><img src="/images/research/s5_scenario.webp" width="1600" height="755" loading="lazy" alt="Test scenario with two obstacles and a goal, plant model and MPC settings"></a>
     <figcaption>Scenario: two circular obstacles (5 m radius) and a goal; constant target speeds of 8, 9 and 10 m/s. The MPC (6-DOF model on rigid ground, 4 s horizon, update every 0.1 s) is the same in all runs.</figcaption>
   </figure>
-  <div class="rpair rpair--tall">
-    <figure class="rfig">
-      <a class="rzoom" href="/images/research/s5_mpc.webp"><img src="/images/research/s5_mpc.webp" width="1093" height="1177" loading="lazy" alt="Six-step MPC loop: receive state, sample control sequences, predict trajectories on GPU, evaluate cost, select, apply and replan"></a>
-      <figcaption>Every 0.1 s the MPC solves a 4 s control problem by sampling many steering sequences and simulating them in parallel on the GPU.</figcaption>
-    </figure>
-    <figure class="rfig">
-      <a class="rzoom" href="/images/research/s5_ensemble.webp"><img src="/images/research/s5_ensemble.webp" width="1600" height="755" loading="lazy" alt="6-DOF vehicle prediction model and trajectory ensemble evaluated in parallel"></a>
-      <figcaption>6-DOF prediction model and the trajectory ensemble; the minimum-cost sequence is applied (rigid ground assumed, no tire&ndash;soil interaction).</figcaption>
-    </figure>
-  </div>
+  <figure class="rfig rfig--narrow">
+    <a class="rzoom" href="/images/research/s5_mpc.webp"><img src="/images/research/s5_mpc.webp" width="1093" height="1177" loading="lazy" alt="Six-step MPC loop: receive state, sample control sequences, predict trajectories on GPU, evaluate cost, select, apply and replan"></a>
+    <figcaption>Every 0.1 s the MPC solves a 4 s control problem by sampling many steering sequences and simulating them in parallel on the GPU.</figcaption>
+  </figure>
   <figure class="rfig">
     <a class="rzoom" href="/images/research/s5_results.webp"><img src="/images/research/s5_results.webp" width="1600" height="755" loading="lazy" alt="Vehicle trajectory, steering command and vehicle response on deformable terrain at 8, 9 and 10 m/s"></a>
     <figcaption>Deformable terrain at constant target speeds of 8, 9 and 10 m/s: trajectory, steering command and vehicle response.</figcaption>
