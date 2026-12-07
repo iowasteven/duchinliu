@@ -317,3 +317,227 @@
     }
   }
 }
+
+/* ---- Data charts on project pages (inline SVG, light and dark theme) ---- */
+
+.pchart {
+  --pc-s1: #257de0;
+  --pc-s2: #f47230;
+
+  .pchart__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--global-border-color);
+    border-radius: 3px;
+    background: var(--global-bg-color);
+  }
+
+  text {
+    fill: var(--global-text-color);
+    font-family: inherit;
+  }
+
+  .pc-grid {
+    stroke: var(--global-border-color);
+    stroke-width: 1;
+  }
+
+  .pc-axis {
+    stroke: var(--global-text-color);
+    stroke-width: 1;
+    opacity: 0.45;
+  }
+
+  .pc-ref {
+    stroke: var(--global-text-color);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 4;
+    opacity: 0.75;
+  }
+
+  .pc-tick {
+    font-size: 13px;
+    opacity: 0.75;
+  }
+
+  .pc-axtitle {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .pc-legend {
+    font-size: 14px;
+  }
+
+  .pc-value {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .pc-note {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .pc-note--sm {
+    font-size: 14px;
+  }
+
+  text.pc-inbar {
+    fill: #fff;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .pc-line {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+
+    &.pc-s1 { stroke: var(--pc-s1); }
+    &.pc-s2 { stroke: var(--pc-s2); }
+  }
+
+  .pc-line--thin {
+    stroke-width: 1.5;
+  }
+
+  path.pc-s1,
+  rect.pc-s1,
+  .pc-dot.pc-s1 { fill: var(--pc-s1); }
+
+  path.pc-s2,
+  rect.pc-s2,
+  .pc-dot.pc-s2 { fill: var(--pc-s2); }
+
+  .pc-dot {
+    stroke: var(--global-bg-color);
+    stroke-width: 2;
+  }
+
+  .pc-hit {
+    fill: transparent;
+  }
+
+  .pc-pt:hover .pc-dot {
+    stroke: var(--global-text-color);
+  }
+
+  .pc-bar:hover path {
+    opacity: 0.8;
+  }
+}
+
+html[data-theme="dark"] .pchart {
+  --pc-s1: #338ced;
+  --pc-s2: #e76624;
+}
+
+/* ---- Tables and image grids on project pages ---- */
+
+.research {
+  .ptable-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 0 1.1em;
+  }
+
+  .ptable {
+    display: table;
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    font-size: 0.82em;
+    line-height: 1.45;
+
+    th,
+    td {
+      padding: 0.45em 0.6em;
+      border: 1px solid var(--global-border-color);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    thead th {
+      background: var(--global-footer-bg-color);
+      font-weight: 700;
+      vertical-align: bottom;
+    }
+
+    td.num,
+    th.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    tr.is-chosen td {
+      font-weight: 700;
+    }
+  }
+
+  .ptable-cap {
+    margin: 0.4em 0 1.1em;
+    font-size: 0.82em;
+    line-height: 1.45;
+    color: var(--global-text-color);
+    opacity: 0.85;
+  }
+
+  .pgrid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.6em;
+    align-items: end;
+    margin: 0 0 0.4em;
+    padding: 0;
+    list-style: none;
+
+    li {
+      margin: 0;
+      text-align: center;
+      font-size: 0.75em;
+      line-height: 1.3;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 90px;
+      object-fit: contain;
+      margin-bottom: 0.35em;
+      background: #fff;
+      border-radius: 3px;
+    }
+  }
+
+  .rtrio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8em;
+    align-items: start;
+  }
+}
+
+@media (max-width: 640px) {
+  /* keep chart text readable on phones: scroll sideways inside the figure */
+  .research .pchart {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+
+    .pchart__svg {
+      min-width: 560px;
+    }
+  }
+
+  .research {
+    .pgrid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .rtrio {
+      grid-template-columns: 1fr;
+    }
+  }
+}

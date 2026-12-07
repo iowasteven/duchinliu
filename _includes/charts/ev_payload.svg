@@ -1,0 +1,27 @@
+<svg class="pchart__svg" viewBox="0 0 720 334" role="img" aria-labelledby="ev-title ev-desc">
+<title id="ev-title">Payload ratio of benchmark electric trucks</title>
+<desc id="ev-desc">Payload ratio equals maximum payload divided by gross vehicle weight: Quantron 4EV 45.2 percent, Ford E-Transit 39.5 percent, Fuso eCanter 39.5 percent, Motiv box truck 33.8 percent, BYD T5A 33.3 percent. Only the Quantron 4EV meets the proposed 40 percent minimum.</desc>
+<line class="pc-grid" x1="170.0" x2="170.0" y1="44" y2="294"/><text class="pc-tick" x="170.0" y="314" text-anchor="middle">0%</text>
+<line class="pc-grid" x1="264.0" x2="264.0" y1="44" y2="294"/><text class="pc-tick" x="264.0" y="314" text-anchor="middle">10%</text>
+<line class="pc-grid" x1="358.0" x2="358.0" y1="44" y2="294"/><text class="pc-tick" x="358.0" y="314" text-anchor="middle">20%</text>
+<line class="pc-grid" x1="452.0" x2="452.0" y1="44" y2="294"/><text class="pc-tick" x="452.0" y="314" text-anchor="middle">30%</text>
+<line class="pc-grid" x1="546.0" x2="546.0" y1="44" y2="294"/><text class="pc-tick" x="546.0" y="314" text-anchor="middle">40%</text>
+<line class="pc-grid" x1="640.0" x2="640.0" y1="44" y2="294"/><text class="pc-tick" x="640.0" y="314" text-anchor="middle">50%</text>
+<text class="pc-legend" x="158" y="74" text-anchor="end">Quantron 4EV</text>
+<g class="pc-bar"><path class="pc-s1" d="M170 56 H591.2 Q595.2 56 595.2 60 V78 Q595.2 82 591.2 82 H170 Z"/><title>Quantron 4EV: 1.9 t payload / 4.2 t GVW = 45.2%</title></g>
+<text class="pc-value" x="603.2" y="74">45.2%</text>
+<text class="pc-legend" x="158" y="124" text-anchor="end">Ford E-Transit</text>
+<g class="pc-bar"><path class="pc-s1" d="M170 106 H537.6 Q541.6 106 541.6 110 V128 Q541.6 132 537.6 132 H170 Z"/><title>Ford E-Transit: 1.7 t payload / 4.3 t GVW = 39.5%</title></g>
+<text class="pc-value" x="549.6" y="124">39.5%</text>
+<text class="pc-legend" x="158" y="174" text-anchor="end">Fuso eCanter</text>
+<g class="pc-bar"><path class="pc-s1" d="M170 156 H537.6 Q541.6 156 541.6 160 V178 Q541.6 182 537.6 182 H170 Z"/><title>Fuso eCanter: 1.7 t payload / 4.3 t GVW = 39.5%</title></g>
+<text class="pc-value" x="549.6" y="174">39.5%</text>
+<text class="pc-legend" x="158" y="224" text-anchor="end">Motiv box truck</text>
+<g class="pc-bar"><path class="pc-s1" d="M170 206 H484.2 Q488.2 206 488.2 210 V228 Q488.2 232 484.2 232 H170 Z"/><title>Motiv box truck: 2.2 t payload / 6.5 t GVW = 33.8%</title></g>
+<text class="pc-value" x="496.2" y="224">33.8%</text>
+<text class="pc-legend" x="158" y="274" text-anchor="end">BYD T5A</text>
+<g class="pc-bar"><path class="pc-s1" d="M170 256 H479.3 Q483.3 256 483.3 260 V278 Q483.3 282 479.3 282 H170 Z"/><title>BYD T5A: 1.5 t payload / 4.5 t GVW = 33.3%</title></g>
+<text class="pc-value" x="491.3" y="274">33.3%</text>
+<line class="pc-axis" x1="170" x2="170" y1="44" y2="294"/>
+<line class="pc-ref" x1="546.0" x2="546.0" y1="30" y2="294"/><text class="pc-legend" x="546.0" y="24" text-anchor="middle">Proposed minimum: 40%</text>
+</svg>

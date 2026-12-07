@@ -1,0 +1,177 @@
+---
+title: "Press-Fit Force Prediction for a Gear&ndash;Shaft Interference Fit"
+permalink: /projects/gear-press-fit/
+collection: projects
+org: "Industrial Technology Research Institute (ITRI), Hsinchu"
+period: "Feb 2023 &ndash; Jul 2023"
+teaser: /images/projects/pressfit/card_pressfit.webp
+teaser_alt: "Abaqus von Mises stress plot of a gear pressed onto a shaft"
+summary: "A gear manufacturer wanted to press gears onto shafts at room temperature instead of heating them. I predicted the required force with a textbook formula and a validated Abaqus model: 43&ndash;67 kN, about 25% less than the formula, because the real gear&rsquo;s lightening holes make its hub more flexible."
+skills: [Abaqus, FEA, Contact & friction, Mesh convergence study, Interference fits]
+excerpt: "Room-temperature press-fit force for an H6/u6 gear–shaft fit: a formula estimate checked against a validated Abaqus model (43–67 kN, about 25% below the formula)."
+---
+
+<div class="research">
+
+<p class="project__meta"><strong>Role:</strong> Mechanical Engineering Intern, Precision Transmission Technology Department (analysis and report by me) &ensp;|&ensp; <strong>Period:</strong> Feb 2023 &ndash; Jul 2023<br><strong>Where:</strong> ITRI, Hsinchu, an engineering service project for a domestic gear manufacturer<br><strong>Tools:</strong> Abaqus/Standard &middot; SolidWorks &middot; Shigley&rsquo;s interference-fit equations</p>
+
+<p class="research__intro">Gears with an interference fit are usually assembled by heating the gear or cooling the shaft, which costs energy and time. The manufacturer asked how much force it would take to <strong>press the gear onto the shaft at room temperature</strong>, with lubricant. I answered with a hand calculation first, then a finite-element model that I checked step by step before trusting its numbers.</p>
+
+<figure class="rfig">
+  <a class="rzoom" href="/images/projects/pressfit/press_in_sequence.webp"><img src="/images/projects/pressfit/press_in_sequence.webp" width="1367" height="300" alt="Five Abaqus frames of the gear being pressed onto the shaft, with stress spreading around the bore as it goes"></a>
+  <figcaption>Press-in simulation at maximum interference, from 20% to 100% of the stroke (von Mises stress; each frame uses its own color scale).</figcaption>
+</figure>
+
+<ul class="research__stats research__stats--3">
+  <li><span class="research__stat-num">43&ndash;67 kN</span><span class="research__stat-label">press-in force over the H6/u6 tolerance range</span></li>
+  <li><span class="research__stat-num">&minus;25%</span><span class="research__stat-label">vs. the textbook formula, which assumes a solid hub</span></li>
+  <li><span class="research__stat-num">3% check</span><span class="research__stat-label">FE model vs. formula on the same solid-hub geometry</span></li>
+</ul>
+
+<nav class="research__nav" aria-label="Project sections">
+  <span class="research__nav-label">Jump to:</span>
+  <a href="#problem"><span class="research__nav-num">1</span>Problem</a>
+  <a href="#formula"><span class="research__nav-num">2</span>Formula</a>
+  <a href="#model"><span class="research__nav-num">3</span>FE model</a>
+  <a href="#validation"><span class="research__nav-num">4</span>Validation</a>
+  <a href="#results"><span class="research__nav-num">5</span>Results</a>
+  <a href="#other"><span class="research__nav-num">6</span>Other FEA</a>
+</nav>
+
+<section class="research__section" id="problem">
+<h2><span class="research__num">1</span> The Problem</h2>
+<p class="research__lead">The shaft carries two bearings, a large gear and a small gear. Both gears have an <strong>H6/u6</strong> fit on a 52&nbsp;mm nominal diameter.</p>
+
+<div class="rpair rpair--tall">
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/pressfit/shaft_assembly.webp"><img src="/images/projects/pressfit/shaft_assembly.webp" width="584" height="636" loading="lazy" alt="Cross-section of the shaft with two bearings, a large gear and a small gear"></a>
+    <figcaption>Shaft assembly (cross-section): two bearings and two gears.</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/pressfit/contact_length.webp"><img src="/images/projects/pressfit/contact_length.webp" width="1220" height="954" loading="lazy" alt="Close-up section of the gear hub on the shaft, showing the contact length"></a>
+    <figcaption>Contact between gear bore and shaft: 24.25&nbsp;mm long.</figcaption>
+  </figure>
+</div>
+
+<ul class="project__list">
+  <li><strong>Interference:</strong> 0.068&nbsp;mm (minimum) to 0.106&nbsp;mm (maximum), from the tolerance limits. I analyzed both ends of the range.</li>
+  <li><strong>Simplification:</strong> To keep the model simple, I analyzed the large gear with its teeth removed (outer diameter 150&nbsp;mm).</li>
+  <li><strong>Friction:</strong> lubricated hard steel on hard steel. I used &mu; = 0.12 for pressing in, a sliding process, and &mu; = 0.16 for pulling out, which starts from rest.</li>
+</ul>
+</section>
+
+<section class="research__section" id="formula">
+<h2><span class="research__num">2</span> First Estimate: Shigley&rsquo;s Formula</h2>
+<p class="research__lead">Thick-walled cylinder theory gives the contact pressure from the interference. Pressure times bore area gives the normal force, and friction turns it into the press force.</p>
+<p class="project__result"><em>p</em> = &delta; / [ (<em>d</em>/<em>E</em><sub>o</sub>)((<em>d</em><sub>o</sub>&sup2;+<em>d</em>&sup2;)/(<em>d</em><sub>o</sub>&sup2;&minus;<em>d</em>&sup2;) + &nu;<sub>o</sub>) + (<em>d</em>/<em>E</em><sub>i</sub>)(1 &minus; &nu;<sub>i</sub>) ] &ensp;and&ensp; <em>F</em> = &mu;&middot;<em>p</em>&middot;&pi;<em>d</em><em>l</em><br><span class="ptable-cap">&delta;: diametral interference, d = 52 mm, d<sub>o</sub> = 150 mm (solid shaft), E = 210 GPa, &nu; = 0.3, l = 24.25 mm.</span></p>
+<p>This gives a contact pressure of 188&nbsp;MPa and <strong>89.5&nbsp;kN</strong> at maximum interference, and 121&nbsp;MPa and <strong>57.4&nbsp;kN</strong> at minimum interference.</p>
+
+<div class="rpair rpair--tall">
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/pressfit/hub_formula.webp"><img src="/images/projects/pressfit/hub_formula.webp" width="870" height="825" loading="lazy" alt="A plain solid ring, the hub shape assumed by the formula"></a>
+    <figcaption>What the formula assumes: a solid ring.</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/pressfit/hub_real.webp"><img src="/images/projects/pressfit/hub_real.webp" width="870" height="895" loading="lazy" alt="The real gear body with six lightening holes and a recessed web"></a>
+    <figcaption>The real gear: lightening holes and a recessed web.</figcaption>
+  </figure>
+</div>
+<p>The real gear is hollowed out to save weight, so its hub is more flexible than a solid ring and should need less force. To quantify the difference, I built an FE model.</p>
+</section>
+
+<section class="research__section" id="model">
+<h2><span class="research__num">3</span> Finite-Element Model</h2>
+<ul class="project__list">
+  <li><strong>Geometry:</strong> interference sizes drawn directly in CAD, so each model starts with the exact overlap.</li>
+  <li><strong>Material:</strong> steel, E = 210&nbsp;GPa, &nu; = 0.3, linear elastic. The peak stresses found later are below the yield strength of the gear steel.</li>
+  <li><strong>Steps:</strong> static analysis with large-deformation geometry (NLGEOM), automatic stabilization, and small load increments (at most 10% of the step) so the force can be tracked through the stroke.</li>
+  <li><strong>Contact:</strong> surface-to-surface, with the hub as the main surface (stiffer, coarser mesh). Normal behavior is hard contact; tangential behavior uses the friction values above. For the pull-out model, Abaqus&rsquo;s interference-fit option first resolves the initial overlap.</li>
+  <li><strong>Loading:</strong> one end of the shaft is fixed. A reference point coupled to the gear (continuum distributing coupling) moves the gear 30.5&nbsp;mm onto the shaft, or 30&nbsp;mm off it, and the press force is read as that point&rsquo;s reaction force.</li>
+  <li><strong>Mesh:</strong> quadratic tetrahedra (C3D10HS, with improved surface stress output).</li>
+</ul>
+</section>
+
+<section class="research__section" id="validation">
+<h2><span class="research__num">4</span> Checking the Model Before Trusting It</h2>
+<p class="research__lead">I ran three checks before trusting the force predictions.</p>
+
+<h3 class="research__h3">Check 1: mesh study</h3>
+<p>Four static-fit models at maximum interference with different mesh sizes:</p>
+<div class="ptable-wrap">
+<table class="ptable">
+  <thead><tr><th>Mesh</th><th class="num">Elements</th><th class="num">Max. stress</th><th class="num">Solve time</th></tr></thead>
+  <tbody>
+    <tr><td>A: 3 mm everywhere</td><td class="num">89,705</td><td class="num">479 MPa</td><td class="num">537 s</td></tr>
+    <tr><td>B: 2 mm contact, 3 mm elsewhere</td><td class="num">119,306</td><td class="num">503 MPa</td><td class="num">1,049 s</td></tr>
+    <tr class="is-chosen"><td>C: 2 mm contact, 4 mm elsewhere (chosen)</td><td class="num">75,108</td><td class="num">500 MPa</td><td class="num">568 s</td></tr>
+    <tr><td>D: 2 mm contact, 3 mm shaft, 4 mm hub</td><td class="num">82,585</td><td class="num">499 MPa</td><td class="num">699 s</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="ptable-cap">Mesh C is within 0.6% of the finest mesh&rsquo;s peak stress and solves in about half the time.</p>
+
+<h3 class="research__h3">Check 2: same shape as the formula</h3>
+<p>I replaced the gear with the formula&rsquo;s solid ring and ran the press-in model. FEA gave <strong>86.9&nbsp;kN</strong> vs. 89.5&nbsp;kN from the formula, a <strong>3%</strong> difference, likely from small chamfers kept in the model and the non-uniform mesh. The contact, friction and loading setup is therefore sound.</p>
+
+<h3 class="research__h3">Check 3: pull-out vs. press-in</h3>
+<p>Pulling the assembled gear off should need more force than pressing it on, roughly in the ratio of the friction coefficients (0.16/0.12 &asymp; 1.33). The models gave 86.2/67.4&nbsp;kN &asymp; 1.28 and 56.4/43.2&nbsp;kN &asymp; 1.30, consistent with that.</p>
+
+<div class="rpair">
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/pressfit/force_press_in.webp"><img src="/images/projects/pressfit/force_press_in.webp" width="1232" height="989" loading="lazy" alt="Abaqus plot of press-in force rising to about 67 kN over the step"></a>
+    <figcaption><strong>Press-in</strong> force vs. step time (kN), maximum interference: rises to 67.4&nbsp;kN as the contact length grows.</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/pressfit/force_pull_out.webp"><img src="/images/projects/pressfit/force_pull_out.webp" width="1232" height="989" loading="lazy" alt="Abaqus plot of pull-out force peaking at about 86 kN and then falling"></a>
+    <figcaption><strong>Pull-out</strong> force (kN): peaks at 86.2&nbsp;kN at breakaway, then falls as the contact length shrinks.</figcaption>
+  </figure>
+</div>
+</section>
+
+<section class="research__section" id="results">
+<h2><span class="research__num">5</span> Results</h2>
+
+<figure class="rfig pchart">
+{% include charts/pressfit_force.svg %}
+<figcaption>Press-in force (&mu; = 0.12): the formula with a solid hub vs. FEA of the real gear. Hover over a bar for the exact value.</figcaption>
+</figure>
+
+<div class="ptable-wrap">
+<table class="ptable">
+  <thead><tr><th>Interference</th><th class="num">Formula</th><th class="num">FEA press-in</th><th class="num">FEA pull-out</th><th class="num">Peak stress (press-in)</th></tr></thead>
+  <tbody>
+    <tr><td>Maximum, 0.106 mm</td><td class="num">89.5 kN</td><td class="num"><strong>67.4 kN</strong></td><td class="num">86.2 kN</td><td class="num">600 MPa</td></tr>
+    <tr><td>Minimum, 0.068 mm</td><td class="num">57.4 kN</td><td class="num"><strong>43.2 kN</strong></td><td class="num">56.4 kN</td><td class="num">392 MPa</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="rpair">
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/pressfit/max_stress.webp"><img src="/images/projects/pressfit/max_stress.webp" width="1018" height="521" loading="lazy" alt="Stress plot of the gear bore with a peak of 600 MPa at the entry edge"></a>
+    <figcaption>Peak stress, 600&nbsp;MPa at maximum interference, in the hub, near the bore.</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/pressfit/max_stress_detail.webp"><img src="/images/projects/pressfit/max_stress_detail.webp" width="963" height="741" loading="lazy" alt="Section view showing where the peak stress occurs"></a>
+    <figcaption>Section view: the peak occurs when the gear has engaged 9.15&nbsp;mm.</figcaption>
+  </figure>
+</div>
+
+<p class="project__result"><strong>Result:</strong> pressing the gear on at room temperature with lubrication needs <strong>43&ndash;67&nbsp;kN</strong> (about 4.4&ndash;6.9 tonnes-force) across the tolerance range. The solid-hub formula overestimates this by about 33% because it ignores the lightening holes. Peak stresses stay below the yield strength of the gear steel.</p>
+</section>
+
+<section class="research__section" id="other">
+<h2><span class="research__num">6</span> Other Abaqus Work at ITRI</h2>
+<p class="research__lead">This was one of several FE analyses I ran for the department. Others, with no figures I can show:</p>
+<ul class="project__list">
+  <li>Structural analysis of an electric-scooter gearbox housing.</li>
+  <li>Reverse-fitting the rubber parameters and six-direction stiffness of a suspension bushing.</li>
+  <li>Calibrating and reshaping a rubber bumpstop: see <a href="/projects/rubber-isolator-design/">Rubber Isolator Design Workflow &amp; Bumpstop Calibration</a>.</li>
+</ul>
+</section>
+
+<p class="project__back"><a href="/projects/">&larr; All projects</a></p>
+
+</div>
+
+{% include rmedia.html %}

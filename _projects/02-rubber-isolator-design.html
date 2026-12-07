@@ -1,0 +1,187 @@
+---
+title: "Rubber Isolator Design Workflow & Bumpstop Calibration"
+permalink: /projects/rubber-isolator-design/
+collection: projects
+org: "Industrial Technology Research Institute (ITRI), Hsinchu"
+period: "Feb 2023 &ndash; Jul 2023"
+teaser: /images/projects/bumpstop/card_bumpstop.webp
+teaser_alt: "Bumpstop shape before and after reshaping"
+summary: "Proposed how to choose rubber bushing stiffness for an electric truck chassis, starting from how ride comfort is measured. On a real bumpstop, I reverse-engineered the rubber&rsquo;s hyperelastic parameters from the manufacturer&rsquo;s test data, then reshaped the part with Abaqus and Isight, keeping the same compound, to meet a 20% softer target curve (R&sup2; = 0.995)."
+skills: [Abaqus, Isight, Hyperelastic modeling, Design optimization, HyperStudy, MotionView, ISO 2631-1]
+excerpt: "A proposed bushing-stiffness workflow for an electric truck chassis, and a bumpstop reshaped in Abaqus and Isight to match a softer target curve (R² = 0.995)."
+---
+
+<div class="research">
+
+<p class="project__meta"><strong>Role:</strong> Mechanical Engineering Intern, Precision Transmission Technology Department &ensp;|&ensp; <strong>Period:</strong> Feb 2023 &ndash; Jul 2023<br><strong>Where:</strong> ITRI, Hsinchu, in the chassis development of a 5-ton electric commercial vehicle<br><strong>Tools:</strong> Abaqus &middot; Isight &middot; Altair HyperStudy &middot; Altair MotionView</p>
+
+<p class="research__intro">Rubber isolators (bushings and bumpstops) connect a vehicle&rsquo;s suspension to its frame. They must be stiff enough to hold parts in place, yet soft enough to filter vibration before it reaches the driver. I worked on this in two parts: a <strong>proposed workflow</strong> for choosing bushing stiffness, starting from how ride comfort is measured, and a <strong>hands-on FE task</strong>, in which I calibrated a rubber material model for a bumpstop and reshaped the part to meet a softer target.</p>
+
+<ul class="research__stats research__stats--3">
+  <li><span class="research__stat-num">R&sup2; = 0.995</span><span class="research__stat-label">final bumpstop vs. target load&ndash;deflection curve, 0&ndash;25&nbsp;mm</span></li>
+  <li><span class="research__stat-num">242 FE runs</span><span class="research__stat-label">two automated Isight&ndash;Abaqus rounds over 8 shape dimensions</span></li>
+  <li><span class="research__stat-num">ISO 2631-1</span><span class="research__stat-label">ride-comfort metric chosen for the workflow</span></li>
+</ul>
+
+<nav class="research__nav" aria-label="Project sections">
+  <span class="research__nav-label">Jump to:</span>
+  <a href="#motivation"><span class="research__nav-num">1</span>Motivation</a>
+  <a href="#comfort"><span class="research__nav-num">2</span>Ride comfort</a>
+  <a href="#workflow"><span class="research__nav-num">3</span>Workflow</a>
+  <a href="#material"><span class="research__nav-num">4</span>Rubber model</a>
+  <a href="#reshape"><span class="research__nav-num">5</span>Reshaping</a>
+  <a href="#takeaways"><span class="research__nav-num">6</span>Takeaways</a>
+</nav>
+
+<section class="research__section" id="motivation">
+<h2><span class="research__num">1</span> Motivation</h2>
+<p class="research__lead">A rubber isolator has to do several jobs, and they pull its stiffness in opposite directions.</p>
+<ul class="project__list">
+  <li><strong>Support and locate parts:</strong> needs high stiffness, so parts do not move too far.</li>
+  <li><strong>Isolate vibration:</strong> needs low stiffness and enough damping.</li>
+  <li><strong>Avoid resonance:</strong> a common rule of thumb is to keep the isolator&rsquo;s natural frequency below about half of the main excitation frequency.</li>
+  <li><strong>Allow motion:</strong> each joint needs its own stiffness in the radial, axial, torsional and conical directions.</li>
+</ul>
+<p>Rubber also makes modeling harder. It is hyperelastic (nonlinear and nearly incompressible), viscoelastic (stiffer at higher frequency), and its stiffness depends on the vibration amplitude. The program had to set bushing stiffness without a prototype vehicle or measured tire data.</p>
+<p class="research__question"><span>My scope</span>Define how ride comfort should be measured, propose a workflow for setting bushing stiffness, and build the finite-element capability to shape a rubber part, demonstrated on a bumpstop.</p>
+</section>
+
+<section class="research__section" id="comfort">
+<h2><span class="research__num">2</span> Defining Ride Comfort</h2>
+<p class="research__lead">My first assignment was to decide how to judge comfort when ITRI develops only the chassis, without the cabin, seats or body.</p>
+<p>From a literature review and discussions with an experienced OEM chassis engineer, I concluded that, for a chassis-only program, comfort means <strong>vibration felt at the seat</strong> (and, as a lower priority, the steering wheel). I recommended measuring it with <strong>ISO 2631-1</strong>: the frequency-weighted acceleration in each direction (0.5&ndash;80&nbsp;Hz), combined into one value:</p>
+<p class="project__result"><em>a</em><sub>v</sub> = ( <em>k</em><sub>x</sub>&sup2;<em>a</em><sub>wx</sub>&sup2; + <em>k</em><sub>y</sub>&sup2;<em>a</em><sub>wy</sub>&sup2; + <em>k</em><sub>z</sub>&sup2;<em>a</em><sub>wz</sub>&sup2; )<sup>1/2</sup><br><span class="ptable-cap">a<sub>w</sub>: frequency-weighted RMS acceleration on the seat surface; k = 1 for all three directions when judging comfort.</span></p>
+<p>I also proposed a three-level test plan, run under ISO 15037-3 test conditions:</p>
+<ol class="project__list">
+  <li>ISO 8608 road classes at 10&ndash;100&nbsp;km/h.</li>
+  <li>A sine-sweep road (3&ndash;5&nbsp;cm amplitude, 1&ndash;75&nbsp;Hz in 5&nbsp;Hz steps) at each speed.</li>
+  <li>A cobblestone road.</li>
+</ol>
+<p>Because no seat model existed, the seat could be simplified to a stiffness and damping at its mounting points. The combined acceleration <em>a</em><sub>v</sub> became the comfort objective in the workflow below.</p>
+</section>
+
+<section class="research__section" id="workflow">
+<h2><span class="research__num">3</span> Proposed Bushing Design Workflow</h2>
+<p class="research__lead">Next, I proposed and documented how the department could choose stiffness values for the front-suspension bushings (8 control-arm bushings and 2 anti-roll-bar mounts) and then turn those values into rubber parts.</p>
+
+<figure class="rfig pdiag">
+{% include charts/isolator_workflow.svg %}
+<figcaption><strong>Proposed workflow.</strong> At the vehicle level, design-of-experiments (DOE) runs screen bushing stiffness sets against vehicle targets from a simulation consultant, and a weighted optimization balances handling and comfort. At the part level, the chosen stiffness is turned into a rubber part. I set up and documented this workflow; it was not run through to final bushing values during my internship.</figcaption>
+</figure>
+
+<ul class="project__list">
+  <li><strong>Screening:</strong> two DOE studies in HyperStudy and MotionView, one on the front suspension&rsquo;s kinematics and compliance (K&amp;C) and one on full-vehicle dynamics. Only stiffness sets that pass both are kept.</li>
+  <li><strong>Objectives:</strong> six handling measures, each with weight 1 (yaw-rate gain, two steering response delays, roll gradient, pitch gradient and braking distance), plus ride comfort (<em>a</em><sub>v</sub>) with weight 0.8. For a truck, handling comes slightly first.</li>
+  <li><strong>Simulated test route:</strong> handling maneuvers from GB/T 6323 (slalom, step and pulse steering, returnability, steering effort) and ride inputs from GB/T 4970 (pulse and random road), joined into one drive.</li>
+  <li><strong>Priorities:</strong> stiffness first, then natural frequency, then damping. Without an accurate tire model, the road vibration input is too uncertain to tune damping in detail.</li>
+</ul>
+
+<p class="research__question"><span>Known limits I documented</span>No tire model valid for rough roads or high frequency, rigid instead of flexible parts, no upper body, and static stiffness only. To close these gaps, I proposed measuring real road loads with six-axis wheel-force transducers, and using transfer path analysis if noise became a target.</p>
+</section>
+
+<section class="research__section" id="material">
+<h2><span class="research__num">4</span> Bumpstop: Calibrating the Rubber Model</h2>
+<p class="research__lead">A bumpstop limits suspension travel so the shock absorber never bottoms out; its force rises steeply as it is compressed. The new vehicle needed a bumpstop about <strong>20% softer</strong> than the one from a previous vehicle program. To save the manufacturer the cost of developing a new rubber compound, the goal was to <strong>keep the same compound and change only the shape</strong>. We had the manufacturer&rsquo;s measured load&ndash;deflection curve for the old part, but no material data.</p>
+
+<figure class="rfig rfig--mid">
+  <a class="rzoom" href="/images/projects/bumpstop/supplier_curve.webp"><img src="/images/projects/bumpstop/supplier_curve.webp" width="636" height="386" loading="lazy" alt="Manufacturer load-displacement curve rising from 0 to 2,000 kg force over about 25 mm"></a>
+  <figcaption>Manufacturer&rsquo;s test curve of the previous bumpstop (force in kgf, converted to newtons for the model).</figcaption>
+</figure>
+
+<p><strong>Step 1: find the rubber&rsquo;s material parameters by reverse engineering.</strong> I modeled the old bumpstop in Abaqus and let Isight tune the material until the simulated curve matched the measured one.</p>
+<ul class="project__list">
+  <li><strong>FE model (Abaqus):</strong> the rubber block sits on a fixed steel plate and is compressed 25&nbsp;mm. It uses a quasi-static step with large deformation, rubber&ndash;steel friction, and quadratic tetrahedral elements. Units are mm, N and tonne.</li>
+  <li><strong>Material model:</strong> <strong>Arruda&ndash;Boyce</strong> hyperelasticity, with three parameters: initial shear modulus &mu;, limiting network stretch &lambda;<sub>m</sub>, and incompressibility D.</li>
+  <li><strong>Fitting loop (Isight):</strong> change the parameters, run Abaqus, compare the force&ndash;deflection curve with the measured one (sum of squared differences), and repeat.</li>
+</ul>
+
+<div class="rpair">
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/bumpstop/isight_loop.webp"><img src="/images/projects/bumpstop/isight_loop.webp" width="900" height="466" loading="lazy" alt="Isight workflow: an optimizer loops over an Abaqus run and a data-matching step"></a>
+    <figcaption>The Isight loop: optimizer &rarr; Abaqus run &rarr; data matching against the target curve.</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/bumpstop/calib_sequence.webp"><img src="/images/projects/bumpstop/calib_sequence.webp" width="1600" height="376" loading="lazy" alt="Three Abaqus frames of the old bumpstop being compressed against a plate"></a>
+    <figcaption>Calibration model: the previous bumpstop compressed against the plate.</figcaption>
+  </figure>
+</div>
+
+<p>With the compound fixed, the only way to get a softer part was to change its <strong>shape</strong>.</p>
+</section>
+
+<section class="research__section" id="reshape">
+<h2><span class="research__num">5</span> Bumpstop: Reshaping to the Target</h2>
+<p class="research__lead"><strong>Step 2: find the new shape.</strong> The target was the new vehicle&rsquo;s load&ndash;deflection curve, set by a colleague on the chassis team. I parameterized the bumpstop profile with <strong>8 dimensions</strong> (heights and widths), each limited to the space available around the suspension, and let Isight drive Abaqus automatically: change the shape, re-mesh, compress, compare the curve with the target, and repeat.</p>
+
+<figure class="rfig">
+  <a class="rzoom" href="/images/projects/bumpstop/new_shape_fe.webp"><img src="/images/projects/bumpstop/new_shape_fe.webp" width="1383" height="420" loading="lazy" alt="New bumpstop: parametric CAD body, meshed model on the plate, and the compressed model with stress contours"></a>
+  <figcaption>New shape: parametric CAD body, meshed model, and compressed 25&nbsp;mm (von Mises stress).</figcaption>
+</figure>
+
+<ul class="project__list">
+  <li><strong>Round 1 (NLPQL, 33 runs):</strong> minimized the largest force difference along the curve, from 892&nbsp;N to 498&nbsp;N.</li>
+  <li><strong>Round 2 (Hooke&ndash;Jeeves pattern search, 209 runs):</strong> started from the round-1 result and minimized the sum of squared differences over the whole curve.</li>
+</ul>
+
+<div class="rpair rfig--mid">
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/bumpstop/bump_original.webp"><img src="/images/projects/bumpstop/bump_original.webp" width="420" height="379" loading="lazy" alt="Original bumpstop shape"></a>
+    <figcaption><strong>Before:</strong> original shape.</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/bumpstop/bump_optimized.webp"><img src="/images/projects/bumpstop/bump_optimized.webp" width="415" height="388" loading="lazy" alt="Reshaped bumpstop with a narrower, smoother top"></a>
+    <figcaption><strong>After:</strong> optimized shape.</figcaption>
+  </figure>
+</div>
+
+<figure class="rfig pchart">
+{% include charts/bumpstop_curve.svg %}
+<figcaption>Load&ndash;deflection of the final shape (orange points: Abaqus) against the target (blue line). Hover over a point for its values. The target is about 80% of the previous part&rsquo;s measured force at every deflection.</figcaption>
+</figure>
+
+<p class="project__result"><strong>Result:</strong> the reshaped bumpstop matches the target with <strong>R&sup2; = 0.995</strong> over 0&ndash;25&nbsp;mm, and stays within <strong>&plusmn;4.3%</strong> from 15 to 25&nbsp;mm, where the bumpstop carries most of its load. At small deflection it is softer than the target (&minus;29% at 5&nbsp;mm), but the forces there are small (under 2&nbsp;kN).</p>
+
+<details class="rmore">
+  <summary>More: values at selected deflections, and how R&sup2; is computed</summary>
+  <div class="ptable-wrap">
+  <table class="ptable">
+    <thead><tr><th class="num">Deflection</th><th class="num">Target</th><th class="num">Simulation</th><th class="num">Difference</th></tr></thead>
+    <tbody>
+      <tr><td class="num">5 mm</td><td class="num">1.62 kN</td><td class="num">1.15 kN</td><td class="num">&minus;29.1%</td></tr>
+      <tr><td class="num">10 mm</td><td class="num">3.11 kN</td><td class="num">2.68 kN</td><td class="num">&minus;14.0%</td></tr>
+      <tr><td class="num">15 mm</td><td class="num">5.07 kN</td><td class="num">4.85 kN</td><td class="num">&minus;4.3%</td></tr>
+      <tr><td class="num">20 mm</td><td class="num">8.15 kN</td><td class="num">8.33 kN</td><td class="num">+2.3%</td></tr>
+      <tr><td class="num">25 mm</td><td class="num">15.02 kN</td><td class="num">14.85 kN</td><td class="num">&minus;1.2%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>R&sup2; = 1 &minus; SS<sub>res</sub>/SS<sub>tot</sub>, computed at the 31 simulated points against the target curve (interpolated). Computing it at the target&rsquo;s own 497 points instead gives 0.996.</p>
+  <figure class="rfig rfig--mid">
+    <a class="rzoom" href="/images/projects/bumpstop/new_shape_sketch.webp"><img src="/images/projects/bumpstop/new_shape_sketch.webp" width="670" height="467" loading="lazy" alt="Abaqus sketch of the bumpstop base with dimensions 78.84 mm and 71.28 mm"></a>
+    <figcaption>Two of the eight design dimensions in the parametric sketch, at their final values (78.84 &times; 71.28&nbsp;mm).</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/bumpstop/isight_shape_history.webp"><img src="/images/projects/bumpstop/isight_shape_history.webp" width="1800" height="439" loading="lazy" alt="Isight run table for round 2 showing the 8 shape dimensions and the sum of squared differences for each run"></a>
+    <figcaption>Isight history of round 2: the 8 shape dimensions and the objective (sum of squared differences) for each run; the highlighted row is the best design.</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/bumpstop/isight_material_history.webp"><img src="/images/projects/bumpstop/isight_material_history.webp" width="1597" height="1062" loading="lazy" alt="Isight run table for the material calibration showing three hyperelastic parameters per run"></a>
+    <figcaption>Isight history of the material calibration: the three Arruda&ndash;Boyce parameters for each run; the highlighted row was used in the shape design.</figcaption>
+  </figure>
+</details>
+</section>
+
+<section class="research__section" id="takeaways">
+<h2><span class="research__num">6</span> Takeaways</h2>
+<ul class="research__summary">
+  <li>A clear comfort metric (ISO 2631-1) and a documented, stepwise workflow for setting bushing stiffness when no prototype vehicle exists.</li>
+  <li>An automated Isight&ndash;Abaqus loop that reverse-engineers rubber parameters from test data and reshapes a part to a target curve without changing the compound; the bumpstop met its target with R&sup2; = 0.995.</li>
+  <li>A clear view of what simulation alone cannot settle (tire input, flexible parts, dynamic stiffness), and how road-load measurements would close those gaps.</li>
+</ul>
+</section>
+
+<p class="project__back"><a href="/projects/">&larr; All projects</a></p>
+
+</div>
+
+{% include rmedia.html %}

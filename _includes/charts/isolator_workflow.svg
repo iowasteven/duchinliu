@@ -1,0 +1,48 @@
+<svg viewBox="0 0 800 400" role="img" aria-label="Proposed workflow. Vehicle level: a suspension K and C design of experiments and a full-vehicle design of experiments each screen bushing stiffness sets against targets; the shared candidates are cross-matched, optimized for handling and comfort, and checked against all targets, looping back if not met. The resulting stiffness targets pass to the part level: rubber material parameters, finite-element shape design, and a rig test against the design values.">
+  <text class="pd-label" x="20" y="20">Vehicle level: which stiffness should each bushing have?</text>
+  <path class="pd-line" d="M200 75 H222 V125"/>
+  <path class="pd-line" d="M200 175 H222 V125 H238"/>
+  <polygon class="pd-arrow" points="250,125 238,119 238,131"/>
+  <path class="pd-line" d="M400 125 H438"/>
+  <polygon class="pd-arrow" points="450,125 438,119 438,131"/>
+  <path class="pd-line" d="M610 125 H648"/>
+  <polygon class="pd-arrow" points="660,125 648,119 648,131"/>
+  <path class="pd-line" d="M720 90 V64 H530 V78"/>
+  <polygon class="pd-arrow" points="530,90 524,78 536,78"/>
+  <text class="pd-label" x="625" y="58" text-anchor="middle">if not met</text>
+  <path class="pd-line" d="M720 160 V240 H130 V272"/>
+  <polygon class="pd-arrow" points="130,284 124,272 136,272"/>
+  <text class="pd-label" x="425" y="233" text-anchor="middle">stiffness targets</text>
+
+  <rect class="pd-box" x="20" y="40" width="180" height="70" rx="8"/>
+  <text class="pd-title" x="110" y="70" text-anchor="middle">Suspension K&amp;C</text>
+  <text class="pd-sub" x="110" y="93" text-anchor="middle">DOE vs. targets</text>
+  <rect class="pd-box" x="20" y="140" width="180" height="70" rx="8"/>
+  <text class="pd-title" x="110" y="170" text-anchor="middle">Full vehicle</text>
+  <text class="pd-sub" x="110" y="193" text-anchor="middle">DOE vs. targets</text>
+  <rect class="pd-box" x="250" y="90" width="150" height="70" rx="8"/>
+  <text class="pd-title" x="325" y="120" text-anchor="middle">Cross-match</text>
+  <text class="pd-sub" x="325" y="143" text-anchor="middle">shared candidates</text>
+  <rect class="pd-hub" x="450" y="90" width="160" height="70" rx="10"/>
+  <text class="pd-title" x="530" y="120" text-anchor="middle">Optimize</text>
+  <text class="pd-sub" x="530" y="143" text-anchor="middle">handling + comfort</text>
+  <rect class="pd-box" x="660" y="90" width="120" height="70" rx="8"/>
+  <text class="pd-title" x="720" y="120" text-anchor="middle">Check</text>
+  <text class="pd-sub" x="720" y="143" text-anchor="middle">all targets</text>
+
+  <text class="pd-label" x="780" y="268" text-anchor="end">Part level: how to build that stiffness in rubber</text>
+  <path class="pd-line" d="M240 319 H278"/>
+  <polygon class="pd-arrow" points="290,319 278,313 278,325"/>
+  <path class="pd-line" d="M510 319 H548"/>
+  <polygon class="pd-arrow" points="560,319 548,313 548,325"/>
+  <rect class="pd-box" x="20" y="284" width="220" height="70" rx="8"/>
+  <text class="pd-title" x="130" y="314" text-anchor="middle">Material model</text>
+  <text class="pd-sub" x="130" y="337" text-anchor="middle">supplier data or reverse fit</text>
+  <rect class="pd-box" x="290" y="284" width="220" height="70" rx="8"/>
+  <text class="pd-title" x="400" y="314" text-anchor="middle">FE shape design</text>
+  <text class="pd-sub" x="400" y="337" text-anchor="middle">Abaqus</text>
+  <rect class="pd-box" x="560" y="284" width="220" height="70" rx="8"/>
+  <text class="pd-title" x="670" y="314" text-anchor="middle">Rig test</text>
+  <text class="pd-sub" x="670" y="337" text-anchor="middle">vs. design values</text>
+  <text class="pd-sub" x="400" y="385" text-anchor="middle">Tools: HyperStudy + MotionView (vehicle level), MATLAB or R (cross-match), Abaqus (part level)</text>
+</svg>
