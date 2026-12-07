@@ -167,6 +167,12 @@
   }
 }
 
+/* the hamburger panel grows with its widest link; cap it to the screen so long titles wrap
+   instead of pushing the panel off the left edge */
+.greedy-nav .hidden-links {
+  max-width: calc(100vw - 2rem);
+}
+
 /* inside the collapsed (hamburger) menu: show the projects indented under "Projects" */
 .greedy-nav .hidden-links .masthead__dropdown {
   display: block;
@@ -181,6 +187,8 @@
   a {
     padding-left: 2.2rem;
     font-size: 0.85em;
+    line-height: 1.35;
+    white-space: normal;
   }
 
   a[aria-current="page"] {
