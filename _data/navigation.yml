@@ -8,3 +8,4 @@ main:
 
   - title: "Projects"
     url: /projects/
+    dropdown: projects   # hover menu listing every page in _projects/

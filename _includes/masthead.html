@@ -13,8 +13,15 @@
             {% else %}
               {% assign domain = base_path %}
             {% endif %}
-            <li class="masthead__menu-item {% if link.url == '/' %}{% if page.url == '/' or page.url == '/index.html' %}selected{% endif %}{% elsif page.url contains link.url %}selected{% endif %}">
+            <li class="masthead__menu-item{% if link.dropdown %} masthead__menu-item--dropdown{% endif %} {% if link.url == '/' %}{% if page.url == '/' or page.url == '/index.html' %}selected{% endif %}{% elsif page.url contains link.url %}selected{% endif %}">
               <a href="{{ domain }}{{ link.url }}">{{ link.title }}</a>
+              {% if link.dropdown == 'projects' and site.projects.size > 0 %}
+              <ul class="masthead__dropdown" aria-label="{{ link.title }}">
+                {% for proj in site.projects %}
+                <li><a href="{{ base_path }}{{ proj.url }}"{% if page.url == proj.url %} aria-current="page"{% endif %}>{{ proj.title }}</a></li>
+                {% endfor %}
+              </ul>
+              {% endif %}
             </li>
           {% endfor %}
         </ul>
