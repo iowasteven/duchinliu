@@ -99,10 +99,10 @@
   display: none;
   position: absolute;
   top: 100%;
-  left: 0.25rem;
+  right: 0;   /* open leftward from the tab's right edge so it never runs off narrow screens */
   z-index: 30;
   width: max-content;
-  max-width: 24rem;
+  max-width: min(30rem, calc(100vw - 2rem));
   margin: 0;
   padding: 0.35rem 0;
   list-style: none;
