@@ -1,0 +1,21 @@
+<svg viewBox="0 0 800 400" role="img" aria-label="Planetary gear train, front view. A 40-tooth sun gear in the middle takes the motor input. Three 62-tooth planet gears mesh with the sun and with a 164-tooth ring gear that is fixed in the housing. The carrier joins the three planet pins and is the output. Reduction ratio 1 + 164/40 = 5.1.">
+<circle class="pd-box" cx="200" cy="200" r="166.0"/>
+<circle class="pd-gap" cx="200" cy="200" r="150.0"/>
+<circle class="pd-box" cx="200.0" cy="106.7" r="56.7"/>
+<circle class="pd-box" cx="280.8" cy="246.6" r="56.7"/>
+<circle class="pd-box" cx="119.2" cy="246.6" r="56.7"/>
+<circle class="pd-hub" cx="200" cy="200" r="36.6"/>
+<path class="pd-line pd-line--carrier" d="M200.0 106.7 L280.8 246.6 L119.2 246.6 Z"/>
+<circle class="pd-pin" cx="200.0" cy="106.7" r="6"/>
+<circle class="pd-pin" cx="280.8" cy="246.6" r="6"/>
+<circle class="pd-pin" cx="119.2" cy="246.6" r="6"/>
+<circle class="pd-pin" cx="200" cy="200" r="5"/>
+<path class="pd-line pd-line--thin" d="M256.7 106.7 L430 60 H450"/>
+<text class="pd-title" x="460" y="62">Planet gears, 62 teeth × 3</text><text class="pd-sub" x="460" y="81">spin on the carrier pins</text>
+<path class="pd-line pd-line--thin" d="M355.6 172.6 L430 150 H450"/>
+<text class="pd-title" x="460" y="152">Ring gear, 164 teeth</text><text class="pd-sub" x="460" y="171">fixed in the housing</text>
+<path class="pd-line pd-line--thin" d="M236.6 200.0 L430 240 H450"/>
+<text class="pd-title" x="460" y="242">Sun gear, 40 teeth</text><text class="pd-sub" x="460" y="261">input from the motor</text>
+<path class="pd-line pd-line--thin" d="M240.0 246.6 L430 330 H450"/>
+<text class="pd-title" x="460" y="332">Carrier</text><text class="pd-sub" x="460" y="351">output to the drive shaft</text>
+</svg>

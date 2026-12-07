@@ -1,0 +1,18 @@
+<svg viewBox="0 0 800 380" role="img" aria-label="Suspension and steering design loop. Tire data sets the targets. The suspension geometry is drawn in VSusp, its kinematics and compliance are computed in Lotus Shark and Adams/Car, and the full car is simulated in CarSim on skidpad and autocross; the results feed back into the geometry. Tire data also sets the Ackermann and toe of the steering, which goes into CarSim. After the geometry, springs, anti-roll bars and dampers are sized from ride frequency, and the final damping is tuned on the car with logged data.">
+<rect class="pd-box" x="20" y="60" width="160" height="74" rx="8"/><text class="pd-title" x="100.0" y="93.0" text-anchor="middle">Tire data</text><text class="pd-sub" x="100.0" y="115.0" text-anchor="middle">C16 lateral force</text>
+<rect class="pd-box" x="220" y="60" width="170" height="74" rx="8"/><text class="pd-title" x="305.0" y="93.0" text-anchor="middle">Geometry</text><text class="pd-sub" x="305.0" y="115.0" text-anchor="middle">VSusp, 2D</text>
+<rect class="pd-box" x="430" y="60" width="170" height="74" rx="8"/><text class="pd-title" x="515.0" y="93.0" text-anchor="middle">K&amp;C curves</text><text class="pd-sub" x="515.0" y="115.0" text-anchor="middle">Lotus Shark, Adams/Car</text>
+<rect class="pd-hub" x="640" y="60" width="140" height="74" rx="8"/><text class="pd-title" x="710.0" y="93.0" text-anchor="middle">Full car</text><text class="pd-sub" x="710.0" y="115.0" text-anchor="middle">CarSim</text>
+<path class="pd-line" d="M180 97 H208"/><polygon class="pd-arrow" points="220,97 208,91 208,103"/>
+<path class="pd-line" d="M390 97 H418"/><polygon class="pd-arrow" points="430,97 418,91 418,103"/>
+<path class="pd-line" d="M600 97 H628"/><polygon class="pd-arrow" points="640,97 628,91 628,103"/>
+<path class="pd-line" d="M710 60 V30 H305 V48"/><polygon class="pd-arrow" points="305,60 299,48 311,48"/>
+<text class="pd-label" x="507" y="24" text-anchor="middle">iterate: skidpad and autocross results</text>
+<rect class="pd-box" x="220" y="190" width="170" height="74" rx="8"/><text class="pd-title" x="305.0" y="223.0" text-anchor="middle">Steering</text><text class="pd-sub" x="305.0" y="245.0" text-anchor="middle">Ackermann and toe</text>
+<path class="pd-line" d="M100 134 V227 H208"/><polygon class="pd-arrow" points="220,227 208,221 208,233"/>
+<path class="pd-line" d="M390 227 H690 V146"/><polygon class="pd-arrow" points="690,134 684,146 696,146"/>
+<rect class="pd-box" x="560" y="290" width="220" height="74" rx="8"/><text class="pd-title" x="670.0" y="323.0" text-anchor="middle">Springs, ARBs, dampers</text><text class="pd-sub" x="670.0" y="345.0" text-anchor="middle">from ride frequency</text>
+<path class="pd-line" d="M740 134 V278"/><polygon class="pd-arrow" points="740,290 734,278 746,278"/>
+<text class="pd-label" x="545" y="345" text-anchor="end">final damping tuned on the car</text>
+<text class="pd-label" x="545" y="363" text-anchor="end">with logged data</text>
+</svg>

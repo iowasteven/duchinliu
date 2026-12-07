@@ -1,0 +1,45 @@
+<svg class="pchart__svg" viewBox="0 0 720 400" role="img" aria-labelledby="gr-title gr-desc">
+<title id="gr-title">Modelled 75 m acceleration time vs. gearbox reduction ratio</title>
+<desc id="gr-desc">The time falls from 4.96 s at a ratio of 3.5 to a minimum of 4.336 s near a ratio of 5.05, then rises to 4.78 s at 7.0. Low ratios accelerate too slowly; high ratios reach the motor speed limit early. The chosen ratio of 5.1 gives 4.337 s, within 0.001 s of the minimum.</desc>
+<line class="pc-grid" x1="78" x2="700" y1="330.0" y2="330.0"/><text class="pc-tick" x="68" y="334.0" text-anchor="end">4.3</text>
+<line class="pc-grid" x1="78" x2="700" y1="287.1" y2="287.1"/><text class="pc-tick" x="68" y="291.1" text-anchor="end">4.4</text>
+<line class="pc-grid" x1="78" x2="700" y1="244.3" y2="244.3"/><text class="pc-tick" x="68" y="248.3" text-anchor="end">4.5</text>
+<line class="pc-grid" x1="78" x2="700" y1="201.4" y2="201.4"/><text class="pc-tick" x="68" y="205.4" text-anchor="end">4.6</text>
+<line class="pc-grid" x1="78" x2="700" y1="158.6" y2="158.6"/><text class="pc-tick" x="68" y="162.6" text-anchor="end">4.7</text>
+<line class="pc-grid" x1="78" x2="700" y1="115.7" y2="115.7"/><text class="pc-tick" x="68" y="119.7" text-anchor="end">4.8</text>
+<line class="pc-grid" x1="78" x2="700" y1="72.9" y2="72.9"/><text class="pc-tick" x="68" y="76.9" text-anchor="end">4.9</text>
+<line class="pc-grid" x1="78" x2="700" y1="30.0" y2="30.0"/><text class="pc-tick" x="68" y="34.0" text-anchor="end">5.0</text>
+<text class="pc-tick" x="78.0" y="350" text-anchor="middle">3.5</text>
+<text class="pc-tick" x="166.9" y="350" text-anchor="middle">4.0</text>
+<text class="pc-tick" x="255.7" y="350" text-anchor="middle">4.5</text>
+<text class="pc-tick" x="344.6" y="350" text-anchor="middle">5.0</text>
+<text class="pc-tick" x="433.4" y="350" text-anchor="middle">5.5</text>
+<text class="pc-tick" x="522.3" y="350" text-anchor="middle">6.0</text>
+<text class="pc-tick" x="611.1" y="350" text-anchor="middle">6.5</text>
+<text class="pc-tick" x="700.0" y="350" text-anchor="middle">7.0</text>
+<line class="pc-axis" x1="78" x2="700" y1="330" y2="330"/>
+<text class="pc-axtitle" x="389" y="376" text-anchor="middle">Reduction ratio</text>
+<text class="pc-axtitle" transform="translate(22 180) rotate(-90)" text-anchor="middle">Time for 75 m (s)</text>
+<line class="pc-ref" x1="362.3" x2="362.3" y1="30" y2="330"/>
+<polyline class="pc-line pc-s1" points="78.0,46.6 86.9,62.0 95.8,77.1 104.7,91.7 113.5,106.2 122.4,120.3 131.3,134.2 140.2,147.7 149.1,161.0 158.0,174.0 166.9,186.8 175.7,199.4 184.6,211.7 193.5,223.8 202.4,235.1 211.3,245.5 220.2,254.9 229.1,263.5 237.9,271.2 246.8,278.2 255.7,284.5 264.6,290.1 273.5,295.0 282.4,299.3 291.3,303.0 300.1,306.1 309.0,308.7 317.9,310.8 326.8,312.4 335.7,313.5 344.6,314.2 353.5,314.5 362.3,314.4 371.2,313.9 380.1,313.0 389.0,311.7 397.9,310.1 406.8,308.2 415.7,306.0 424.5,303.5 433.4,300.7 442.3,297.6 451.2,294.2 460.1,290.6 469.0,286.8 477.9,282.7 486.7,278.4 495.6,273.8 504.5,269.1 513.4,264.1 522.3,259.0 531.2,253.6 540.1,248.1 548.9,242.4 557.8,236.6 566.7,230.6 575.6,224.4 584.5,218.0 593.4,211.5 602.3,204.9 611.1,198.1 620.0,191.2 628.9,184.1 637.8,177.0 646.7,169.7 655.6,162.2 664.5,154.8 673.3,147.1 682.2,139.4 691.1,131.5 700.0,123.6"/>
+<g class="pc-pt"><circle class="pc-hit" cx="78.0" cy="46.6" r="9"/><circle class="pc-dot pc-s1" cx="78.0" cy="46.6" r="3.5"/><title>Ratio 3.50: 4.961 s for 75 m, top speed 133 km/h</title></g>
+<g class="pc-pt"><circle class="pc-hit" cx="122.4" cy="120.3" r="9"/><circle class="pc-dot pc-s1" cx="122.4" cy="120.3" r="3.5"/><title>Ratio 3.75: 4.789 s for 75 m, top speed 124 km/h</title></g>
+<g class="pc-pt"><circle class="pc-hit" cx="166.9" cy="186.8" r="9"/><circle class="pc-dot pc-s1" cx="166.9" cy="186.8" r="3.5"/><title>Ratio 4.00: 4.634 s for 75 m, top speed 116 km/h</title></g>
+<g class="pc-pt"><circle class="pc-hit" cx="211.3" cy="245.5" r="9"/><circle class="pc-dot pc-s1" cx="211.3" cy="245.5" r="3.5"/><title>Ratio 4.25: 4.497 s for 75 m, top speed 109 km/h</title></g>
+<g class="pc-pt"><circle class="pc-hit" cx="255.7" cy="284.5" r="9"/><circle class="pc-dot pc-s1" cx="255.7" cy="284.5" r="3.5"/><title>Ratio 4.50: 4.406 s for 75 m, top speed 103 km/h</title></g>
+<g class="pc-pt"><circle class="pc-hit" cx="300.1" cy="306.1" r="9"/><circle class="pc-dot pc-s1" cx="300.1" cy="306.1" r="3.5"/><title>Ratio 4.75: 4.356 s for 75 m, top speed 98 km/h</title></g>
+<g class="pc-pt"><circle class="pc-hit" cx="344.6" cy="314.2" r="9"/><circle class="pc-dot pc-s1" cx="344.6" cy="314.2" r="3.5"/><title>Ratio 5.00: 4.337 s for 75 m, top speed 93 km/h</title></g>
+<g class="pc-pt"><circle class="pc-hit" cx="389.0" cy="311.7" r="9"/><circle class="pc-dot pc-s1" cx="389.0" cy="311.7" r="3.5"/><title>Ratio 5.25: 4.343 s for 75 m, top speed 88 km/h</title></g>
+<g class="pc-pt"><circle class="pc-hit" cx="433.4" cy="300.7" r="9"/><circle class="pc-dot pc-s1" cx="433.4" cy="300.7" r="3.5"/><title>Ratio 5.50: 4.368 s for 75 m, top speed 84 km/h</title></g>
+<g class="pc-pt"><circle class="pc-hit" cx="477.9" cy="282.7" r="9"/><circle class="pc-dot pc-s1" cx="477.9" cy="282.7" r="3.5"/><title>Ratio 5.75: 4.410 s for 75 m, top speed 81 km/h</title></g>
+<g class="pc-pt"><circle class="pc-hit" cx="522.3" cy="259.0" r="9"/><circle class="pc-dot pc-s1" cx="522.3" cy="259.0" r="3.5"/><title>Ratio 6.00: 4.466 s for 75 m, top speed 77 km/h</title></g>
+<g class="pc-pt"><circle class="pc-hit" cx="566.7" cy="230.6" r="9"/><circle class="pc-dot pc-s1" cx="566.7" cy="230.6" r="3.5"/><title>Ratio 6.25: 4.532 s for 75 m, top speed 74 km/h</title></g>
+<g class="pc-pt"><circle class="pc-hit" cx="611.1" cy="198.1" r="9"/><circle class="pc-dot pc-s1" cx="611.1" cy="198.1" r="3.5"/><title>Ratio 6.50: 4.608 s for 75 m, top speed 71 km/h</title></g>
+<g class="pc-pt"><circle class="pc-hit" cx="655.6" cy="162.2" r="9"/><circle class="pc-dot pc-s1" cx="655.6" cy="162.2" r="3.5"/><title>Ratio 6.75: 4.691 s for 75 m, top speed 69 km/h</title></g>
+<g class="pc-pt"><circle class="pc-hit" cx="700.0" cy="123.6" r="9"/><circle class="pc-dot pc-s1" cx="700.0" cy="123.6" r="3.5"/><title>Ratio 7.00: 4.782 s for 75 m, top speed 66 km/h</title></g>
+<g class="pc-pt"><circle class="pc-hit" cx="362.3" cy="314.4" r="11"/><circle class="pc-dot pc-s2" cx="362.3" cy="314.4" r="6"/><title>Chosen ratio 5.10 (164/40 + 1): 4.337 s, top speed 91 km/h. Model optimum 5.05: 4.336 s</title></g>
+<text class="pc-value" x="374.3" y="214.4">Chosen: 5.1</text>
+<text class="pc-tick" x="374.3" y="232.4">4.34 s, 91 km/h top speed</text>
+<text class="pc-note pc-note--sm" x="95.8" y="304.3">too slow off the line</text>
+<text class="pc-note pc-note--sm" x="691.1" y="64.3" text-anchor="end">hits motor speed limit early</text>
+</svg>

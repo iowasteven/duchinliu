@@ -549,3 +549,28 @@ html[data-theme="dark"] .pchart {
     }
   }
 }
+
+/* planetary gear schematic (gearbox page) */
+.pdiag {
+  .pd-gap {
+    fill: var(--global-bg-color);
+    stroke: var(--global-border-color);
+    stroke-width: 1.5;
+  }
+
+  .pd-pin {
+    fill: var(--global-link-color);
+  }
+
+  .pd-line--carrier {
+    stroke-width: 6;
+    stroke-linejoin: round;
+    opacity: 0.85;
+  }
+
+  .pd-line--thin {
+    stroke: var(--global-text-color);
+    stroke-width: 1;
+    opacity: 0.6;
+  }
+}

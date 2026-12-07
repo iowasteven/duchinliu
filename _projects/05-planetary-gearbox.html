@@ -1,0 +1,260 @@
+---
+title: "Planetary Gearbox for a Dual-Motor Formula Student Car"
+permalink: /projects/planetary-gearbox/
+collection: projects
+org: "NCKU Formula Racing Team, Tainan, Taiwan"
+period: "Sep 2020 &ndash; Aug 2021"
+teaser: /images/projects/gearbox/card_gearbox.webp
+teaser_alt: "Rendering of the planetary gearbox mounted on the electric motor"
+summary: "Led the design of the planetary reduction gearbox for the team&rsquo;s third-generation electric car, which moved to two motors. I chose the 5.1:1 ratio from CarSim full-vehicle simulation, cross-checked with my own MATLAB acceleration model, sized the gears and bearings in KISSsoft and Romax, checked the parts with FEA, and drew the parts for manufacture. The gearbox takes about half the space of the previous chain drive."
+skills: [MATLAB, CarSim, KISSsoft, Romax, SolidWorks, Abaqus, Ansys, GD&T]
+excerpt: "5.1:1 planetary gearbox for a dual-motor Formula Student car: ratio from CarSim and a MATLAB acceleration model, KISSsoft/Romax sizing, FEA, and manufacturing drawings."
+---
+
+<div class="research">
+
+<p class="project__meta"><strong>Role:</strong> Head of Chassis Engineering; led the gearbox design &ensp;|&ensp; <strong>Period:</strong> Sep 2020 &ndash; Aug 2021<br><strong>Where:</strong> NCKU Formula Racing Team, Tainan, Taiwan, for the team&rsquo;s third-generation electric car<br><strong>Tools:</strong> MATLAB &middot; CarSim &middot; KISSsoft &middot; Romax &middot; SolidWorks &middot; Abaqus &middot; Ansys</p>
+
+<p class="research__intro">The team&rsquo;s first two cars used one motor and a chain drive. For the third car the team moved to <strong>two motors</strong>, each with its own reduction gearbox and drive shaft, as a step toward four-wheel drive. A chain was too bulky for this layout, so I led the design of a <strong>planetary gearbox</strong> that bolts to the motor: from choosing the ratio, through gear, bearing and FE checks, to manufacturing drawings and assembly.</p>
+
+<figure class="rfig">
+  <a class="rzoom" href="/images/projects/gearbox/render.webp"><img src="/images/projects/gearbox/render.webp" width="1600" height="972" alt="Rendering of the planetary gearbox, in aluminum and steel, mounted on the face of the outer-rotor electric motor"></a>
+  <figcaption>The gearbox on the EMRAX 208 motor (rendering). The motor drives the sun gear; the drive shaft plugs into the output on the right.</figcaption>
+</figure>
+
+<ul class="research__stats research__stats--3">
+  <li><span class="research__stat-num">5.1 : 1</span><span class="research__stat-label">reduction ratio, from CarSim and cross-checked with my MATLAB acceleration model</span></li>
+  <li><span class="research__stat-num">&asymp; &frac12;</span><span class="research__stat-label">the space of the previous chain drive</span></li>
+  <li><span class="research__stat-num">2 drawings</span><span class="research__stat-label">planet gear and carrier, with tolerances and GD&amp;T, shown below</span></li>
+</ul>
+
+<nav class="research__nav" aria-label="Project sections">
+  <span class="research__nav-label">Jump to:</span>
+  <a href="#ratio"><span class="research__nav-num">1</span>Ratio</a>
+  <a href="#geartrain"><span class="research__nav-num">2</span>Gear train</a>
+  <a href="#analysis"><span class="research__nav-num">3</span>Analysis</a>
+  <a href="#details"><span class="research__nav-num">4</span>Design details</a>
+  <a href="#drawings"><span class="research__nav-num">5</span>Drawings</a>
+  <a href="#build"><span class="research__nav-num">6</span>Build</a>
+</nav>
+
+<section class="research__section" id="ratio">
+<h2><span class="research__num">1</span> Choosing the Ratio</h2>
+<p class="research__lead">A higher ratio gives more wheel torque at launch, but the motor reaches its speed limit sooner. We searched for the best compromise in full-vehicle CarSim simulation, and I wrote a MATLAB model of the <strong>75&nbsp;m acceleration event</strong> to cross-check it. The two gave nearly the same result.</p>
+
+<ul class="project__list">
+  <li><strong>Forces:</strong> motor torque through the ratio to the tires, minus rolling resistance and aerodynamic drag (which grows with speed squared).</li>
+  <li><strong>Speed limit:</strong> once the motor reaches its maximum speed, the car holds that speed.</li>
+  <li><strong>Time and distance:</strong> the model steps through speed in small increments (dt = dv/a) and adds up distance until it reaches 75&nbsp;m. Repeating this for each ratio gives the curve below.</li>
+</ul>
+
+<figure class="rfig pchart">
+{% include charts/gear_ratio_75m.svg %}
+<figcaption>Modelled 75&nbsp;m time for each ratio, from my MATLAB model (hover over a point for its values). Inputs: 350&nbsp;kg car with driver, two motors at constant torque, 0.224&nbsp;m tire radius, rolling and aerodynamic drag, and a 5,500&nbsp;rpm motor speed limit. The model leaves out tire grip limits and rotating inertia, so it served as an independent check on the CarSim result. The vertical axis starts at 4.3&nbsp;s.</figcaption>
+</figure>
+
+<p class="project__result"><strong>Result:</strong> the modelled time is lowest at a ratio of about <strong>5.05</strong>, and the curve is flat there: any ratio from 4.8 to 5.3 is within 0.015&nbsp;s of the best. I chose <strong>5.1</strong>, because it is the closest ratio that whole tooth numbers can give (next section).</p>
+</section>
+
+<section class="research__section" id="geartrain">
+<h2><span class="research__num">2</span> Gear Train and Tooth Counts</h2>
+<p class="research__lead">The sun gear takes the motor input, the ring gear is fixed in the housing, and the carrier that holds the planets is the output. The ratio is then 1&nbsp;+&nbsp;Z<sub>ring</sub>/Z<sub>sun</sub>.</p>
+
+<figure class="rfig pdiag">
+{% include charts/planetary_schematic.svg %}
+<figcaption>Front view of the gear train, drawn to scale at the pitch circles.</figcaption>
+</figure>
+
+<p>The tooth numbers have to meet three conditions at once:</p>
+<ul class="project__list">
+  <li><strong>Ratio:</strong> 1 + Z<sub>ring</sub>/Z<sub>sun</sub> = 5.1.</li>
+  <li><strong>Geometry:</strong> Z<sub>ring</sub> = Z<sub>sun</sub> + 2&nbsp;Z<sub>planet</sub>, so the planets fit between sun and ring.</li>
+  <li><strong>Assembly:</strong> (Z<sub>sun</sub> + Z<sub>ring</sub>) divided by the number of planets must be a whole number, so three planets can sit 120&deg; apart.</li>
+</ul>
+
+<div class="ptable-wrap">
+<table class="ptable">
+  <thead><tr><th>Option</th><th class="num">Sun</th><th class="num">Planets</th><th class="num">Ring</th><th>Check</th></tr></thead>
+  <tbody>
+    <tr><td>A</td><td class="num">20</td><td class="num">31 &times; 3</td><td class="num">82</td><td>82/20 + 1 = 5.1; (20 + 82)/3 = 34</td></tr>
+    <tr class="is-chosen"><td><strong>B (chosen)</strong></td><td class="num">40</td><td class="num">62 &times; 3</td><td class="num">164</td><td>164/40 + 1 = 5.1; (40 + 164)/3 = 68</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="ptable-cap">Option B with module 1 and a 20&deg; pressure angle fit the sponsoring gear manufacturer&rsquo;s machining range and the space around the motor. The planet pins then sit on a 102&nbsp;mm circle, (40 + 62) &times; 1&nbsp;mm.</p>
+</section>
+
+<section class="research__section" id="analysis">
+<h2><span class="research__num">3</span> Analysis</h2>
+<p class="research__lead">I sized the gearbox with two dedicated gear programs, then checked every load-carrying part with finite-element analysis.</p>
+
+<ul class="project__list">
+  <li><strong>KISSsoft:</strong> tooth details (face width, addendum and profile modification), gear life, and the manufacturing data that went onto the drawings.</li>
+  <li><strong>Romax:</strong> bearing and oil-seal selection from loads and operating temperature, bearing life, and the shaft loads used as FE boundary conditions.</li>
+  <li><strong>Abaqus and Ansys:</strong> static FE of the input and output shafts, sun, planet and ring gears, carrier and housing, at peak motor torque (72&nbsp;N&middot;m) multiplied by the ratio. The first round showed that the housing wall was too thin; the other parts had margin. I thickened the housing and repeated the check.</li>
+  <li><strong>Modal analysis:</strong> natural frequencies of the carrier and housing, checked against the rotating speeds to avoid resonance.</li>
+  <li><strong>Review:</strong> I took the design to our sponsors and to ITRI for review, then adjusted dimensions to make machining easier and cheaper.</li>
+</ul>
+
+<div class="rpair">
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/gearbox/romax.webp"><img src="/images/projects/gearbox/romax.webp" width="838" height="720" loading="lazy" alt="Romax model of the gearbox in section, showing shafts, bearings, gears and the applied torque"></a>
+    <figcaption>Romax model: shafts, bearings and gear meshes under load.</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/gearbox/fe_carrier.webp"><img src="/images/projects/gearbox/fe_carrier.webp" width="515" height="372" loading="lazy" alt="FE mesh and stress plot of the planet carrier, with the maximum stress at the root of a planet pin"></a>
+    <figcaption>FE check of the carrier: the highest stress is at the root of a planet pin.</figcaption>
+  </figure>
+</div>
+
+<div class="rtrio">
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/gearbox/fe_output.webp"><img src="/images/projects/gearbox/fe_output.webp" width="1240" height="700" loading="lazy" alt="Abaqus von Mises stress plot of the output shaft and carrier under peak torque"></a>
+    <figcaption>Output shaft and carrier (Abaqus).</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/gearbox/fe_sun.webp"><img src="/images/projects/gearbox/fe_sun.webp" width="1516" height="685" loading="lazy" alt="Abaqus von Mises stress plot of the sun gear with the load on one tooth"></a>
+    <figcaption>Sun gear, load on one tooth.</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/gearbox/fe_housing.webp"><img src="/images/projects/gearbox/fe_housing.webp" width="770" height="689" loading="lazy" alt="Abaqus von Mises stress plot of the input-side housing cover"></a>
+    <figcaption>Input-side housing, first round: too thin.</figcaption>
+  </figure>
+</div>
+</section>
+
+<section class="research__section" id="details">
+<h2><span class="research__num">4</span> Design Details</h2>
+<p class="research__lead">Since this was the team&rsquo;s first gearbox, I kept the design conservative and simple: fewer parts, fewer precision bores, and easy assembly and service.</p>
+
+<div class="rpair">
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/gearbox/housing_three.webp"><img src="/images/projects/gearbox/housing_three.webp" width="647" height="714" loading="lazy" alt="Earlier housing concept made of three pieces"></a>
+    <figcaption>Earlier housing: three pieces.</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/gearbox/housing_two.webp"><img src="/images/projects/gearbox/housing_two.webp" width="830" height="762" loading="lazy" alt="Final housing made of two pieces"></a>
+    <figcaption>Final housing: two pieces, for better alignment and lower cost.</figcaption>
+  </figure>
+</div>
+
+<div class="rpair">
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/gearbox/carrier_double.webp"><img src="/images/projects/gearbox/carrier_double.webp" width="721" height="624" loading="lazy" alt="Earlier carrier with plates on both sides of the planets"></a>
+    <figcaption>Earlier carrier: plates on both sides of the planets.</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/gearbox/carrier_single.webp"><img src="/images/projects/gearbox/carrier_single.webp" width="448" height="455" loading="lazy" alt="Final carrier with a single plate and three pins"></a>
+    <figcaption>Final carrier: one plate, lighter and cheaper to machine.</figcaption>
+  </figure>
+</div>
+
+<ul class="project__list">
+  <li><strong>One-sided carrier support:</strong> the carrier runs on bearings at the output side only, so the input side needs no extra bearing bore.</li>
+  <li><strong>Carrier and drive-shaft joint in one part:</strong> the outer housing of the drive shaft&rsquo;s tripod joint is machined into the carrier, which saves axial space and weight.</li>
+  <li><strong>Spline input:</strong> the sun gear&rsquo;s shaft takes the drive from the outer-rotor motor through a loose-fit spline, which works as a coupling without adding length.</li>
+  <li><strong>Replaceable sleeve under the oil seals:</strong> when the seal wears its track, only the sleeve is replaced, not the shaft.</li>
+  <li><strong>Self-aligning housing joint:</strong> a shallow cone on the two housing halves centers them, doing the job of dowel pins.</li>
+  <li><strong>Oil fill, drain and vent ports:</strong> easy oil changes, and the vent keeps the inside at ambient pressure so oil is not pushed past the seals.</li>
+</ul>
+
+<div class="rpair">
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/gearbox/carrier_tripod.webp"><img src="/images/projects/gearbox/carrier_tripod.webp" width="678" height="670" loading="lazy" alt="Carrier seen from the output side, with the three-lobed tripod joint housing in the middle"></a>
+    <figcaption>Carrier from the output side: the three-lobed bore is the tripod joint housing.</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/gearbox/tripod_joint.webp"><img src="/images/projects/gearbox/tripod_joint.webp" width="633" height="635" loading="lazy" alt="Tripod joint spider with three rollers that runs inside the carrier"></a>
+    <figcaption>The drive shaft&rsquo;s tripod spider, which runs inside it.</figcaption>
+  </figure>
+</div>
+
+<details class="rmore">
+  <summary>More: section views of the other details</summary>
+  <div class="rpair">
+    <figure class="rfig">
+      <a class="rzoom" href="/images/projects/gearbox/carrier_bearing.webp"><img src="/images/projects/gearbox/carrier_bearing.webp" width="509" height="730" loading="lazy" alt="Section of the gearbox showing the carrier supported by bearings on the output side only"></a>
+      <figcaption>Carrier supported on the output side only.</figcaption>
+    </figure>
+    <figure class="rfig">
+      <a class="rzoom" href="/images/projects/gearbox/input_spline.webp"><img src="/images/projects/gearbox/input_spline.webp" width="678" height="604" loading="lazy" alt="Sun gear shaft with a six-armed flange and internal spline for the motor"></a>
+      <figcaption>Sun gear and the spline connection to the motor.</figcaption>
+    </figure>
+  </div>
+  <div class="rpair">
+    <figure class="rfig">
+      <a class="rzoom" href="/images/projects/gearbox/seal_sleeve.webp"><img src="/images/projects/gearbox/seal_sleeve.webp" width="857" height="587" loading="lazy" alt="Shaft section with the replaceable sleeve under the oil seal highlighted in blue"></a>
+      <figcaption>Replaceable sleeve under the oil seal (blue).</figcaption>
+    </figure>
+    <figure class="rfig">
+      <a class="rzoom" href="/images/projects/gearbox/housing_cone.webp"><img src="/images/projects/gearbox/housing_cone.webp" width="836" height="691" loading="lazy" alt="Section through the joint of the two housing halves showing the shallow centering cone"></a>
+      <figcaption>Centering cone where the two housing halves meet.</figcaption>
+    </figure>
+  </div>
+  <figure class="rfig rfig--mid">
+    <a class="rzoom" href="/images/projects/gearbox/housing_ports.webp"><img src="/images/projects/gearbox/housing_ports.webp" width="786" height="768" loading="lazy" alt="Housing cover with the oil fill, drain and vent holes highlighted in blue"></a>
+    <figcaption>Oil fill, drain and vent holes (blue).</figcaption>
+  </figure>
+</details>
+</section>
+
+<section class="research__section" id="drawings">
+<h2><span class="research__num">5</span> Manufacturing Drawings</h2>
+<p class="research__lead">I drew the parts for manufacture in SolidWorks, with the gear data from KISSsoft. Two examples (click to enlarge):</p>
+
+<figure class="rfig">
+  <a class="rzoom" href="/images/projects/gearbox/drawing_planet.webp"><img src="/images/projects/gearbox/drawing_planet.webp" width="2400" height="1697" loading="lazy" alt="Manufacturing drawing of the planet gear with section view, tolerances, geometric tolerances and a gear data table"></a>
+  <figcaption><strong>Planet gear.</strong> Spur gear, module 1, 62 teeth, 20&deg; pressure angle, SCM415 steel, accuracy grade 5 (JIS B 1702-1:2016). Bearing bores &Oslash;37 &minus;0.008/&minus;0.033 with concentricity and parallelism of 0.02&nbsp;mm to datum A. Tooth thickness is checked over &Oslash;1.75&nbsp;mm pins: 64.433&ndash;64.460&nbsp;mm.</figcaption>
+</figure>
+
+<figure class="rfig">
+  <a class="rzoom" href="/images/projects/gearbox/drawing_connector.webp"><img src="/images/projects/gearbox/drawing_connector.webp" width="2400" height="1697" loading="lazy" alt="Manufacturing drawing of the carrier with several section views, tolerances, geometric tolerances and heat-treatment notes"></a>
+  <figcaption><strong>Carrier</strong> (named &ldquo;Connector&rdquo; on the drawing, because it also joins the drive shaft). Planet pins on a &Oslash;102 &plusmn;0.01&nbsp;mm circle, pin seats &Oslash;25 &minus;0.02/&minus;0.03, bearing seats on &Oslash;70 with concentricity and parallelism of 0.02&nbsp;mm, and three tripod tracks at 120&deg;. SCM440 steel, quenched and tempered to HRC&nbsp;30, then vacuum nitrided to HRC&nbsp;60.</figcaption>
+</figure>
+</section>
+
+<section class="research__section" id="build">
+<h2><span class="research__num">6</span> Build</h2>
+<p class="research__lead">The parts were made with our sponsors, the gears by a sponsoring gear manufacturer, and the team assembled the gearbox in our workshop.</p>
+
+<div class="rpair rpair--tall">
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/gearbox/build_cmm.webp"><img src="/images/projects/gearbox/build_cmm.webp" width="1400" height="1867" loading="lazy" alt="Gearbox housing on a coordinate measuring machine"></a>
+    <figcaption>The housing on a coordinate measuring machine, before its internal ring gear was cut.</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/gearbox/build_parts.webp"><img src="/images/projects/gearbox/build_parts.webp" width="1400" height="1867" loading="lazy" alt="Machined gearbox parts laid out in the workshop before assembly"></a>
+    <figcaption>Machined parts before assembly.</figcaption>
+  </figure>
+</div>
+
+<div class="rpair">
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/gearbox/build_planets.webp"><img src="/images/projects/gearbox/build_planets.webp" width="1400" height="1050" loading="lazy" alt="Three planet gears on the carrier inside the housing"></a>
+    <figcaption>The three planets on the carrier.</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/gearbox/build_ring.webp"><img src="/images/projects/gearbox/build_ring.webp" width="1400" height="1050" loading="lazy" alt="Ring gear teeth inside the housing, with the sun gear in the middle"></a>
+    <figcaption>The 164-tooth ring gear, with the sun gear in the middle.</figcaption>
+  </figure>
+</div>
+
+<div class="rpair">
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/gearbox/build_bearing.webp"><img src="/images/projects/gearbox/build_bearing.webp" width="1400" height="1050" loading="lazy" alt="A bearing being heated on an induction heater before fitting"></a>
+    <figcaption>Heating a bearing on an induction heater before fitting it.</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/gearbox/build_carrier.webp"><img src="/images/projects/gearbox/build_carrier.webp" width="1400" height="1050" loading="lazy" alt="Close-up of a planet gear on its pin, with the bearing and retaining ring visible"></a>
+    <figcaption>A planet gear on its pin, with its bearing and retaining ring.</figcaption>
+  </figure>
+</div>
+
+<p class="project__result"><strong>Outcome:</strong> a 5.1:1 planetary gearbox for each motor, taken from the ratio study through gear, bearing and FE checks to manufacturing drawings, machining and assembly. It takes about half the space of the previous chain drive and gives the team a gearbox design to build on for four-wheel drive.</p>
+</section>
+
+<p class="project__back"><a href="/projects/">&larr; All projects</a></p>
+
+</div>
+
+{% include rmedia.html %}

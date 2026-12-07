@@ -1,0 +1,156 @@
+---
+title: "Suspension and Steering Design for a Formula Student Car"
+permalink: /projects/suspension-steering/
+collection: projects
+org: "NCKU Formula Racing Team, Tainan, Taiwan"
+period: "Sep 2019 &ndash; Aug 2021"
+teaser: /images/projects/chassis/card_chassis.webp
+teaser_alt: "The team's third-generation electric Formula Student car on track"
+summary: "As Head of Chassis Engineering, I led a 20-member group and coordinated the suspension and steering design of the team&rsquo;s third-generation electric car: tire data, VSusp geometry, K&amp;C in Lotus Shark and an Adams/Car model I built, CarSim full-vehicle iteration, and spring, anti-roll bar and damper settings. I also introduced a decoupled ride/roll suspension, topology-optimized CNC parts, carbon-fiber A-arms and a data logger."
+skills: [CarSim, Adams/Car, Lotus Shark, VSusp, MATLAB, SolidWorks, Vehicle dynamics, Tire data]
+excerpt: "Suspension and steering design process for a Formula Student car, from tire data through VSusp, Adams/Car and CarSim to springs and dampers, plus new chassis hardware."
+---
+
+<div class="research">
+
+<p class="project__meta"><strong>Role:</strong> Head of Chassis Engineering (2020&ndash;2021), leading a 20-member group; steering system designer on the previous car (2019&ndash;2020) &ensp;|&ensp; <strong>Period:</strong> Sep 2019 &ndash; Aug 2021<br><strong>Where:</strong> NCKU Formula Racing Team, Tainan, Taiwan<br><strong>Tools:</strong> VSusp &middot; Lotus Shark &middot; Adams/Car &middot; CarSim &middot; MATLAB &middot; SolidWorks</p>
+
+<p class="research__intro">The chassis group sets the vehicle-dynamics targets that the rest of the chassis is designed to: suspension, steering, brakes, drivetrain and frame. As head of chassis for the team&rsquo;s third-generation electric car, I led a 20-member group and <strong>coordinated the suspension and steering design</strong>, from tire data through geometry, kinematics and full-vehicle simulation to spring, anti-roll bar and damper settings. I also brought new hardware and tools into the chassis.</p>
+
+<figure class="rfig">
+  <a class="rzoom" href="/images/projects/chassis/car_track.webp"><img src="/images/projects/chassis/car_track.webp" width="1600" height="819" alt="The team's third-generation electric Formula Student car driving on track"></a>
+  <figcaption>The team&rsquo;s third-generation car on track.</figcaption>
+</figure>
+
+<ul class="research__stats research__stats--3">
+  <li><span class="research__stat-num">20 members</span><span class="research__stat-label">in the chassis group I led</span></li>
+  <li><span class="research__stat-num">1 loop</span><span class="research__stat-label">tire data &rarr; geometry &rarr; K&amp;C &rarr; CarSim &rarr; springs and dampers</span></li>
+  <li><span class="research__stat-num">4 additions</span><span class="research__stat-label">decoupled suspension, topology-optimized parts, carbon A-arms, data logger</span></li>
+</ul>
+
+<nav class="research__nav" aria-label="Project sections">
+  <span class="research__nav-label">Jump to:</span>
+  <a href="#targets"><span class="research__nav-num">1</span>Targets</a>
+  <a href="#loop"><span class="research__nav-num">2</span>Design loop</a>
+  <a href="#adams"><span class="research__nav-num">3</span>Adams/Car</a>
+  <a href="#springs"><span class="research__nav-num">4</span>Springs &amp; dampers</a>
+  <a href="#hardware"><span class="research__nav-num">5</span>New hardware</a>
+  <a href="#steering"><span class="research__nav-num">6</span>Steering box</a>
+</nav>
+
+<section class="research__section" id="targets">
+<h2><span class="research__num">1</span> What Drives the Design</h2>
+<p class="research__lead">Three things shape a Formula Student suspension, and I set the design targets from them.</p>
+<ul class="project__list">
+  <li><strong>Tires:</strong> the tire is the only contact with the road, so the design starts from tire data. We ran Continental&rsquo;s C16 Formula Student tire, and its data (lateral force against slip angle at several loads and camber angles) showed how much camber the loaded tire wants and how the slip angle at peak grip changes with load. The second point decides between Ackermann, parallel and anti-Ackermann steering.</li>
+  <li><strong>Track:</strong> Formula Student courses have many tight, low-speed corners, so a short wheelbase and quick, responsive steering matter.</li>
+  <li><strong>Aerodynamics:</strong> the aero package limits how far the suspension can travel without upsetting the airflow, which pushes ride and roll stiffness up.</li>
+</ul>
+<p class="project__result"><strong>Design objective:</strong> keep the roll center close to the ground and its sideways movement small as the car rolls, with static camber and camber gain that keep the heavily loaded outside tire near its best camber in corners.</p>
+</section>
+
+<section class="research__section" id="loop">
+<h2><span class="research__num">2</span> The Design Loop</h2>
+<p class="research__lead">I organized the work as one loop, so that every geometry change was judged on the whole car, not on a single curve.</p>
+
+<figure class="rfig pdiag">
+{% include charts/suspension_loop.svg %}
+<figcaption>Suspension and steering design loop used on the third-generation car.</figcaption>
+</figure>
+
+<ol class="project__list">
+  <li><strong>Tire data:</strong> organize the tire data from the Tire Test Consortium or the manufacturer (camber, slip angle, load).</li>
+  <li><strong>Geometry:</strong> lay out the A-arms in VSusp in 2D, within the frame and packaging limits, for the target roll and bump travel.</li>
+  <li><strong>Kinematics and compliance (K&amp;C):</strong> build the 3D suspension in Lotus Shark and Adams/Car and extract how camber, toe and roll center move in bump and roll.</li>
+  <li><strong>Steering:</strong> choose the Ackermann and toe settings from the tire data.</li>
+  <li><strong>Gear ratio:</strong> find the best drivetrain ratio in CarSim, cross-checked with my MATLAB model (see <a href="/projects/planetary-gearbox/">Planetary Gearbox</a>).</li>
+  <li><strong>Full car:</strong> run CarSim on skidpad and autocross, and iterate on the geometry following the trends.</li>
+  <li><strong>Springs and dampers:</strong> size them from ride frequency (section 4).</li>
+</ol>
+
+<div class="rpair">
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/chassis/vsusp.webp"><img src="/images/projects/chassis/vsusp.webp" width="1012" height="418" loading="lazy" alt="VSusp front view of a double-wishbone suspension with the instant centers and roll center marked"></a>
+    <figcaption>2D suspension geometry in VSusp.</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/chassis/carsim.webp"><img src="/images/projects/chassis/carsim.webp" width="799" height="389" loading="lazy" alt="CarSim screen showing the car on a course with live plots of tire forces and camber"></a>
+    <figcaption>Full-vehicle simulation in CarSim, with tire forces and camber.</figcaption>
+  </figure>
+</div>
+</section>
+
+<section class="research__section" id="adams">
+<h2><span class="research__num">3</span> Adams/Car Suspension Model</h2>
+<p class="research__lead">I built the team&rsquo;s Adams/Car suspension model and documented how to update it, so the K&amp;C curves always came from the current CAD.</p>
+<ol class="project__list">
+  <li>Read the position of every hard point (A-arm, push-rod, rocker and tie-rod joints) from the SolidWorks assembly.</li>
+  <li>Enter them into the Adams/Car Formula Student template.</li>
+  <li>Run the parallel wheel travel and roll analyses, which match the wheel-movement inputs that CarSim needs.</li>
+  <li>Export the K&amp;C curves to CarSim.</li>
+</ol>
+<p>Before using the curves, I compared the camber and roll-center curves from Adams/Car with those from Lotus Shark, so a modelling error would show up as a difference between the two programs.</p>
+
+<div class="rpair">
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/chassis/adams_hardpoint.webp"><img src="/images/projects/chassis/adams_hardpoint.webp" width="866" height="428" loading="lazy" alt="CAD close-up of a frame node with the front mount of the lower A-arm"></a>
+    <figcaption>Locating a hard point in CAD: the front mount of the lower A-arm.</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/chassis/adams_model.webp"><img src="/images/projects/chassis/adams_model.webp" width="1268" height="691" loading="lazy" alt="Adams/Car model of the four-wheel suspension with A-arms, push-rods and tie-rods"></a>
+    <figcaption>The suspension model in Adams/Car.</figcaption>
+  </figure>
+</div>
+</section>
+
+<section class="research__section" id="springs">
+<h2><span class="research__num">4</span> Springs, Anti-Roll Bars and Dampers</h2>
+<p class="research__lead">With the geometry set, the stiffness and damping follow from a chain of hand calculations, checked in CarSim.</p>
+<ol class="project__list">
+  <li><strong>Ride frequency:</strong> pick front and rear targets suited to a light formula car with an aero package.</li>
+  <li><strong>Wheel rate and spring rate:</strong> from the ride frequency and corner mass, with the tire as a spring in series, then through the motion ratio to the spring.</li>
+  <li><strong>Roll:</strong> roll stiffness and roll gradient (degrees of roll per g), then anti-roll bars sized to set the front/rear share of lateral load transfer, which controls understeer and oversteer.</li>
+  <li><strong>Damping:</strong> from critical damping and target damping ratios to low- and high-speed compression and rebound settings.</li>
+</ol>
+<p>The final damper settings are made on the car with logged data, because friction and flexibility in the linkages add damping that a model does not capture.</p>
+</section>
+
+<section class="research__section" id="hardware">
+<h2><span class="research__num">5</span> New Hardware and Tools</h2>
+<p class="research__lead">As head of chassis I introduced four new technologies and coordinated their design and testing with the group.</p>
+
+<div class="rpair">
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/chassis/decoupled.webp"><img src="/images/projects/chassis/decoupled.webp" width="983" height="561" loading="lazy" alt="CAD of a decoupled suspension with two spring-damper units between two rockers"></a>
+    <figcaption>Decoupled suspension (CAD): separate spring&ndash;damper units for ride and for roll.</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/chassis/upright_topo.webp"><img src="/images/projects/chassis/upright_topo.webp" width="939" height="681" loading="lazy" alt="CAD of a topology-optimized CNC upright with organic pockets"></a>
+    <figcaption>Topology-optimized CNC upright.</figcaption>
+  </figure>
+</div>
+
+<ul class="project__list">
+  <li><strong>Decoupled ride/roll suspension:</strong> ride (both wheels moving together) and roll (wheels moving opposite) work through separate spring&ndash;damper units, so their stiffness and damping can be tuned independently at the track.</li>
+  <li><strong>Topology-optimized CNC parts:</strong> instead of pocketing parts by hand, we set the design space, load cases and constraints, let topology optimization remove material, rebuilt a machinable shape, and checked it with FEA.</li>
+  <li><strong>Carbon-fiber A-arms:</strong> replacing the earlier chromoly steel tubes to save weight. I worked on the strength tests and the end-fitting design.</li>
+  <li><strong>Data logger (RES):</strong> records suspension travel, steering, brake, throttle and GPS, so damping and preload are set from data rather than tape measurements and driver feedback alone, and drivers can compare laps.</li>
+</ul>
+</section>
+
+<section class="research__section" id="steering">
+<h2><span class="research__num">6</span> Earlier: Steering Box for the Second-Generation Car</h2>
+<p class="research__lead">Before leading the chassis group, I designed the steering system for the team&rsquo;s second-generation car in my second year.</p>
+<figure class="rfig rfig--mid">
+  <a class="rzoom" href="/images/projects/chassis/steering_box.webp"><img src="/images/projects/chassis/steering_box.webp" width="1400" height="1050" loading="lazy" alt="Machined steering box parts laid out on a bench: steering shafts, a pair of bevel gears, the housing, bearing blocks and cover plates"></a>
+  <figcaption>Machined parts of the steering box I designed, which connects the steering column to the steering rack through a pair of bevel gears: shafts, bevel gears, housing, bearing blocks and covers.</figcaption>
+</figure>
+
+<p class="project__result"><strong>Outcome:</strong> a suspension and steering design process that runs from tire data to damper settings and ties every step to full-vehicle simulation, used for the team&rsquo;s third-generation car, plus four new chassis technologies.</p>
+</section>
+
+<p class="project__back"><a href="/projects/">&larr; All projects</a></p>
+
+</div>
+
+{% include rmedia.html %}
