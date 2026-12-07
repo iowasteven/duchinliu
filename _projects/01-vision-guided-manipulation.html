@@ -1,0 +1,211 @@
+---
+title: "Vision-Guided Robotic Manipulation Platform"
+permalink: /projects/vision-guided-manipulation/
+collection: projects
+org: "Networked Control Robotics Lab, NYCU &middot; with ITRI"
+period: "Sep 2023 &ndash; Jun 2024"
+teaser: /images/projects/manipulation/card_cover.webp
+teaser_alt: "ZED stereo camera and a Universal Robots arm"
+summary: "Built the first stage of a jigless assembly robot: one ROS 2 system for a UR5 arm, gripper, force/torque sensor and stereo camera, plus camera and eye-to-hand calibration and a YOLOv8 detector for the parts."
+skills: [ROS 2, MoveIt 2, Hand-eye calibration, OpenCV, YOLOv8, Python, C++]
+excerpt: "A ROS 2 platform for vision-guided manipulation: UR5 arm, gripper, force/torque sensor and stereo camera, with camera and eye-to-hand calibration and YOLOv8 part detection."
+---
+
+<div class="research">
+
+<p class="project__meta"><strong>Role:</strong> Graduate Research Assistant, the only developer on the project &ensp;|&ensp; <strong>Period:</strong> Sep 2023 &ndash; Jun 2024<br><strong>Where:</strong> Networked Control Robotics Lab, NYCU, in an industry&ndash;academia project with ITRI (Industrial Technology Research Institute)</p>
+
+<ul class="ptags" aria-label="Tools">
+  <li>ROS 2 Humble</li><li>MoveIt 2</li><li>Python</li><li>C++</li><li>OpenCV</li><li>MATLAB</li><li>ZED SDK / CUDA</li><li>AprilTag</li><li>YOLOv8</li><li>Ubuntu 22.04</li>
+</ul>
+
+<p class="research__intro">Factories that build many customized products spend a lot of time making and swapping fixtures. This project works toward a robot that finds and holds parts by itself using vision and force sensing, so a production line needs less re-adjustment. I built the <strong>first stage</strong>: the complete robot platform, the calibration that lets the robot act on what the camera sees, and object detection for the parts.</p>
+
+<figure class="rfig">
+  <a class="rzoom" href="/images/projects/manipulation/p_workcell.webp"><img src="/images/projects/manipulation/p_workcell.webp" width="1600" height="960" alt="UR5 robot arm in an aluminum-extrusion workcell with an overhead stereo camera, lights and two trays of LEGO bricks"></a>
+  <figcaption>The workcell: UR5 arm, overhead stereo camera, fixed lighting, and LEGO bricks as test parts. The AprilTag on the gripper is used for hand&ndash;eye calibration.</figcaption>
+</figure>
+
+<ul class="research__stats research__stats--3">
+  <li><span class="research__stat-num">1 ROS 2 system</span><span class="research__stat-label">arm, gripper, force/torque sensor and stereo camera</span></li>
+  <li><span class="research__stat-num">Eye-to-hand</span><span class="research__stat-label">calibration maps camera detections into the robot&rsquo;s frame</span></li>
+  <li><span class="research__stat-num">YOLOv8</span><span class="research__stat-label">detects LEGO bricks of different shapes, sizes and colors</span></li>
+</ul>
+
+<nav class="research__nav" aria-label="Project sections">
+  <a href="#motivation">1&ensp;Motivation</a>
+  <a href="#system">2&ensp;System</a>
+  <a href="#control">3&ensp;Arm &amp; gripper</a>
+  <a href="#sensing">4&ensp;Sensing</a>
+  <a href="#calibration">5&ensp;Calibration</a>
+  <a href="#detection">6&ensp;Detection</a>
+  <a href="#outcome">7&ensp;Outcome</a>
+</nav>
+
+<section class="research__section" id="motivation">
+<h2><span class="research__num">1</span> Motivation &amp; Goal</h2>
+<p class="research__lead">On today&rsquo;s assembly lines, every product needs its own jigs and fixtures to hold parts in place. As product variants multiply, fixtures pile up: they cost money, take space, and need people to manage and swap them.</p>
+<p>The project&rsquo;s idea is a <strong>jigless</strong> cell: the robot locates each part with a camera, grasps it, and holds it in the right pose itself, acting as a &ldquo;dynamic fixture.&rdquo; The long-term goals are faster assembly and less machine re-adjustment when a customized line switches products.</p>
+<p class="research__question"><span>My scope: stage 1</span>Build the platform those goals depend on: every device controlled from one software framework, the camera calibrated to the robot, and the parts detected by a neural network.</p>
+</section>
+
+<section class="research__section" id="system">
+<h2><span class="research__num">2</span> System Overview</h2>
+<p class="research__lead">Everything runs on one Linux PC. Each device has its own ROS 2 node, and a master node coordinates them.</p>
+
+<figure class="rfig pdiag">
+<svg viewBox="0 0 800 420" role="img" aria-label="ROS 2 architecture: a master node sends commands to the arm node and gripper node, receives data from the camera node and force/torque sensor node, and will connect to a decision node in the next stage">
+  <text class="pd-sub" x="400" y="62" text-anchor="middle">Host PC &middot; Ubuntu 22.04</text>
+  <text class="pd-sub" x="400" y="84" text-anchor="middle">ROS 2 Humble &middot; MoveIt 2</text>
+
+  <path class="pd-line" d="M300 190 H135 V121"/>
+  <polygon class="pd-arrow" points="135,110 129,122 141,122"/>
+  <path class="pd-line" d="M300 220 H135 V289"/>
+  <polygon class="pd-arrow" points="135,300 129,288 141,288"/>
+  <path class="pd-line" d="M665 115 V190 H511"/>
+  <polygon class="pd-arrow" points="500,190 512,184 512,196"/>
+  <path class="pd-line" d="M665 300 V220 H511"/>
+  <polygon class="pd-arrow" points="500,220 512,214 512,226"/>
+  <path class="pd-line pd-line--next" d="M400 330 V256"/>
+  <polygon class="pd-arrow--next" points="400,245 394,257 406,257"/>
+
+  <text class="pd-label" x="218" y="182" text-anchor="middle">commands</text>
+  <text class="pd-label" x="218" y="241" text-anchor="middle">commands</text>
+  <text class="pd-label" x="583" y="182" text-anchor="middle">data</text>
+  <text class="pd-label" x="583" y="241" text-anchor="middle">data</text>
+
+  <rect class="pd-hub" x="300" y="160" width="200" height="85" rx="10"/>
+  <text class="pd-title" x="400" y="197" text-anchor="middle">Master node</text>
+  <text class="pd-sub" x="400" y="220" text-anchor="middle">coordinates the task</text>
+
+  <rect class="pd-box" x="20" y="25" width="230" height="85" rx="8"/>
+  <text class="pd-title" x="135" y="60" text-anchor="middle">Arm node</text>
+  <text class="pd-sub" x="135" y="84" text-anchor="middle">MoveIt 2 &#8594; UR5 arm</text>
+
+  <rect class="pd-box" x="20" y="300" width="230" height="85" rx="8"/>
+  <text class="pd-title" x="135" y="335" text-anchor="middle">Gripper node</text>
+  <text class="pd-sub" x="135" y="359" text-anchor="middle">RG2 width &amp; grip force</text>
+
+  <rect class="pd-box" x="550" y="25" width="230" height="90" rx="8"/>
+  <text class="pd-title" x="665" y="55" text-anchor="middle">Camera node</text>
+  <text class="pd-sub" x="665" y="78" text-anchor="middle">stereo images, depth,</text>
+  <text class="pd-sub" x="665" y="97" text-anchor="middle">AprilTag pose</text>
+
+  <rect class="pd-box" x="550" y="300" width="230" height="85" rx="8"/>
+  <text class="pd-title" x="665" y="335" text-anchor="middle">F/T sensor node</text>
+  <text class="pd-sub" x="665" y="359" text-anchor="middle">6-axis force &amp; torque</text>
+
+  <rect class="pd-next" x="300" y="330" width="200" height="72" rx="8"/>
+  <text class="pd-title" x="400" y="360" text-anchor="middle">Decision node</text>
+  <text class="pd-sub" x="400" y="383" text-anchor="middle">next stage: grasp plan</text>
+</svg>
+<figcaption>ROS 2 architecture. The arm and gripper receive commands; the camera and force/torque sensor stream data. The decision node (grasp order and planning) belongs to the next stage.</figcaption>
+</figure>
+
+<div class="rpair">
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/manipulation/p_setup.webp"><img src="/images/projects/manipulation/p_setup.webp" width="1200" height="1600" loading="lazy" alt="Full setup: UR5 arm on a pedestal next to the aluminum workcell, with the robot controller below"></a>
+    <figcaption>Full setup: the UR5 on its pedestal beside the workcell, with the robot controller below.</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/manipulation/p_hardware.webp"><img src="/images/projects/manipulation/p_hardware.webp" width="1200" height="1600" loading="lazy" alt="OnRobot RG2 gripper, HEX-E force/torque sensor, control box and cables laid out on a table"></a>
+    <figcaption>OnRobot RG2 gripper, HEX-E force/torque sensor and control box, before mounting.</figcaption>
+  </figure>
+</div>
+
+<ul class="project__list">
+  <li><strong>Robot:</strong> Universal Robots UR5 (6 degrees of freedom).</li>
+  <li><strong>Gripper:</strong> OnRobot RG2, customized for picking LEGO bricks from trays.</li>
+  <li><strong>Force/torque:</strong> OnRobot HEX-E, six-axis.</li>
+  <li><strong>Vision:</strong> Stereolabs ZED X Mini stereo camera with a ZED Box Orin NX.</li>
+  <li><strong>Workcell:</strong> aluminum-extrusion frame with fixed lights, so images are repeatable.</li>
+</ul>
+
+<p>An early plan mounted the camera on the gripper (eye-in-hand). I moved it to a fixed position above the table (<strong>eye-to-hand</strong>): from there it sees the whole work area at once and stays out of the arm&rsquo;s way, so it does not constrain path planning.</p>
+</section>
+
+<section class="research__section" id="control">
+<h2><span class="research__num">3</span> Arm &amp; Gripper Control</h2>
+<p class="research__lead">I set up the UR5 with the ROS 2 driver and MoveIt 2. The arm can be commanded by joint angles, by an end-effector pose, or by a relative Cartesian move, and MoveIt 2 plans the path. When the arm arrives, a command on a ROS 2 topic sets the gripper&rsquo;s opening width and grip force.</p>
+
+<figure class="rfig rvid">
+  <video controls muted loop playsinline preload="none" data-autoplay poster="/files/projects/p_ros2_demo.jpg" width="960" height="540"><source src="/files/projects/p_ros2_demo.mp4" type="video/mp4"></video>
+  <figcaption>Official test at NYCU: MoveIt 2 plans a motion in RViz 2 (on the screens), and the real UR5 follows it.</figcaption>
+</figure>
+
+<figure class="rfig rfig--mid">
+  <a class="rzoom" href="/images/projects/manipulation/p_rviz_scene.webp"><img src="/images/projects/manipulation/p_rviz_scene.webp" width="1434" height="910" loading="lazy" alt="MoveIt 2 planning scene in RViz 2 with the UR5 model, walls, the workcell frame and the pedestal as collision objects"></a>
+  <figcaption><strong>Collision-aware planning.</strong> Walls, the workcell frame (drawn in CAD) and the pedestal are collision objects in the planning scene, and each joint has angle limits, so planned paths stay clear of real objects.</figcaption>
+</figure>
+</section>
+
+<section class="research__section" id="sensing">
+<h2><span class="research__num">4</span> Sensing</h2>
+<p class="research__lead">Both sensors publish their data as ROS 2 topics, so any node can use them.</p>
+<ul class="project__list">
+  <li><strong>Stereo camera:</strong> the ZED Box Orin NX streams the camera&rsquo;s video (HD1200, 60 fps, H.265) over the local network to the PC. There, a node computes depth on the GPU (0.1&ndash;1.5 m range), crops and undistorts the images, detects AprilTags, and publishes left, right and depth images that I monitored in RViz 2.</li>
+  <li><strong>Force/torque sensor:</strong> six-axis forces and torques are read over Ethernet (UDP) and published to a ROS 2 topic, ready for force-guided grasping and placing.</li>
+</ul>
+</section>
+
+<section class="research__section" id="calibration">
+<h2><span class="research__num">5</span> Camera &amp; Eye-to-Hand Calibration</h2>
+<p class="research__lead">For the camera&rsquo;s detections to be useful, the robot must know precisely where the camera is. This takes two steps.</p>
+
+<h3 class="research__h3">Step 1: camera intrinsics</h3>
+<p>The camera sits close to the table so it can see small parts, and the wide field of view bends the image near its edges. Using an A4 checkerboard (15 mm squares) placed across the field of view, I estimated the focal lengths, principal point and lens distortion, then cropped the distorted edges and undistorted the images with OpenCV.</p>
+
+<figure class="rfig rfig--mid">
+  <a class="rzoom" href="/images/projects/manipulation/p_checkerboards.webp"><img src="/images/projects/manipulation/p_checkerboards.webp" width="1600" height="1055" loading="lazy" alt="Four overhead camera images with a checkerboard at different positions and angles on the table"></a>
+  <figcaption>Calibration images: the checkerboard is placed at many positions and angles.</figcaption>
+</figure>
+
+<div class="rpair rpair--tall">
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/manipulation/p_raw_view.webp"><img src="/images/projects/manipulation/p_raw_view.webp" width="641" height="405" loading="lazy" alt="Raw overhead camera view of the workcell table with curved frame edges"></a>
+    <figcaption><strong>Before:</strong> raw camera view.</figcaption>
+  </figure>
+  <figure class="rfig">
+    <a class="rzoom" href="/images/projects/manipulation/p_undistorted_view.webp"><img src="/images/projects/manipulation/p_undistorted_view.webp" width="591" height="383" loading="lazy" alt="Cropped and undistorted overhead camera view of the workcell table"></a>
+    <figcaption><strong>After:</strong> cropped and undistorted.</figcaption>
+  </figure>
+</div>
+
+<h3 class="research__h3">Step 2: eye-to-hand calibration</h3>
+<p>With the camera fixed above the table and an AprilTag mounted on the gripper, I moved the arm through a set of poses. At each pose I recorded the gripper&rsquo;s pose in the robot&rsquo;s base frame (from the controller) and the tag&rsquo;s pose in the camera frame (from AprilTag detection). These pairs form the classic <strong>AX&nbsp;=&nbsp;XB</strong> problem, which I solved with the Park&ndash;Martin method in OpenCV to get the 4&times;4 transform between the camera and the robot base. Rotations were handled as quaternions to avoid Euler-angle convention errors.</p>
+
+<figure class="rfig rfig--mid">
+  <a class="rzoom" href="/images/projects/manipulation/p_tag_on_arm.webp"><img src="/images/projects/manipulation/p_tag_on_arm.webp" width="1600" height="1206" loading="lazy" alt="UR5 arm in the workcell with an AprilTag mounted on the gripper"></a>
+  <figcaption>AprilTag mounted on the gripper for hand&ndash;eye calibration.</figcaption>
+</figure>
+
+<p class="project__result"><strong>Result:</strong> with this transform, any object the camera detects can be converted directly into a target pose in the robot&rsquo;s base frame. This is the link between seeing a part and picking it up.</p>
+
+<details class="rmore">
+  <summary>More: why it becomes AX = XB</summary>
+  <p>The tag is rigidly attached to the gripper, but its exact offset from the gripper is unknown. Comparing two arm poses cancels that offset and leaves one equation, AX&nbsp;=&nbsp;XB: A is the arm&rsquo;s motion between the two poses (known from the robot), B is the tag&rsquo;s motion seen by the camera, and X is the unknown camera-to-base transform. With several poses at different orientations, X has a unique solution. The Park&ndash;Martin method solves the rotation first and then the translation, both by least squares.</p>
+</details>
+</section>
+
+<section class="research__section" id="detection">
+<h2><span class="research__num">6</span> Object Detection with YOLOv8</h2>
+<p class="research__lead">To find the parts, I trained a YOLOv8 object detector on images of LEGO bricks of different shapes, sizes and colors.</p>
+<p>In the workcell, the trained network detected the bricks reliably, giving each brick&rsquo;s class and position in the image. These detections are the input that the next stage turns into grasp targets, using depth and the eye-to-hand transform.</p>
+</section>
+
+<section class="research__section" id="outcome">
+<h2><span class="research__num">7</span> Outcome &amp; Next Stage</h2>
+<p class="research__lead">Stage 1 delivered a working base for high-precision, vision-guided manipulation:</p>
+<ul class="research__summary">
+  <li>One ROS 2 system that controls the UR5, gripper, force/torque sensor and stereo camera, with collision-aware motion planning.</li>
+  <li>A calibrated camera (intrinsics and lens distortion) and an eye-to-hand calibration linking the camera and robot frames.</li>
+  <li>A YOLOv8 detector for LEGO bricks.</li>
+</ul>
+<p><strong>Next stage</strong> (planned, not part of my work): grasp planning from the detections, force-guided placing, a LEGO assembly demo, and measuring assembly speed and change-over effort against fixture-based setups.</p>
+</section>
+
+<p class="project__back"><a href="/projects/">&larr; All projects</a></p>
+
+</div>
+
+{% include rmedia.html %}

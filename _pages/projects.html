@@ -5,10 +5,19 @@ permalink: /projects/
 author_profile: true
 ---
 
-{% include base_path %}
-
 <p>Selected projects, each with what the problem was, what I did, and the result.</p>
 
+<ul class="pcards">
 {% for post in site.projects %}
-  {% include archive-single.html %}
+  <li class="pcard">
+    {% if post.teaser %}<a class="pcard__thumb" href="{{ post.url }}"><img src="{{ post.teaser }}" alt="{{ post.teaser_alt | default: post.title }}" loading="lazy"></a>{% endif %}
+    <div class="pcard__body">
+      <h2 class="pcard__title"><a href="{{ post.url }}">{{ post.title }}</a></h2>
+      <p class="pcard__meta">{{ post.org }}{% if post.period %} &middot; {{ post.period }}{% endif %}</p>
+      <p class="pcard__summary">{{ post.summary }}</p>
+      {% if post.skills %}<ul class="ptags">{% for s in post.skills %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}
+      <a class="pcard__more" href="{{ post.url }}">View project &rarr;</a>
+    </div>
+  </li>
 {% endfor %}
+</ul>
