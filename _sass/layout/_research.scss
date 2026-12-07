@@ -46,27 +46,71 @@
     color: var(--global-fig-caption-color);
   }
 
+  /* section jump buttons: blue outline + number badge so they read as clickable */
   .research__nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4em;
+    align-items: center;
+    gap: 0.45em;
     margin-bottom: 0.6em;
 
     a {
-      display: inline-block;
-      padding: 0.3em 0.75em;
-      border: 1px solid var(--global-border-color);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45em;
+      padding: 0.32em 0.85em 0.32em 0.4em;
+      border: 1.5px solid #52adc8;
       border-radius: 999px;
+      background: #eef7fa;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
       font-size: 0.8em;
-      color: var(--global-text-color);
+      font-weight: 600;
+      color: #1f6f86;
       text-decoration: none;
       white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 
-      &:hover {
-        border-color: var(--global-link-color);
-        color: var(--global-link-color);
+      &:hover,
+      &:focus-visible {
+        background: #52adc8;
+        color: #fff;
+        box-shadow: 0 3px 8px rgba(31, 111, 134, 0.3);
+        transform: translateY(-1px);
+
+        .research__nav-num {
+          background: #fff;
+          color: #1f6f86;
+        }
+      }
+
+      &:active {
+        transform: translateY(0);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
       }
     }
+  }
+
+  .research__nav-label {
+    font-size: 0.8em;
+    font-weight: 700;
+    color: var(--global-text-color);
+    margin-right: 0.1em;
+  }
+
+  .research__nav-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.6em;
+    height: 1.6em;
+    border-radius: 999px;
+    background: #52adc8;
+    color: #fff;
+    font-size: 0.85em;
+    font-weight: 700;
+    line-height: 1;
+    transition: background-color 0.15s ease, color 0.15s ease;
   }
 
   .research__hint {
@@ -76,7 +120,7 @@
   }
 
   .research__section {
-    scroll-margin-top: 1em;
+    scroll-margin-top: 85px; /* clear the fixed top menu (about 65 px) after a jump */
 
     h2 {
       margin-top: 1.8em;
@@ -307,5 +351,17 @@
     .rfig--narrow {
       max-width: 100%;
     }
+  }
+}
+
+/* dark theme: keep the section buttons readable */
+html[data-theme="dark"] .research .research__nav a {
+  background: rgba(82, 173, 200, 0.14);
+  color: #cdeaf3;
+
+  &:hover,
+  &:focus-visible {
+    background: #52adc8;
+    color: #fff;
   }
 }
