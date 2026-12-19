@@ -12,8 +12,8 @@ redirect_from:
 <p class="research__intro">My Ph.D. research builds a <strong>fast, accurate tire&ndash;soil contact model</strong> for off-road vehicles on deformable terrain, and uses it to test autonomous navigation in simulation. A neural network learns the contact stresses from high-fidelity soil simulations, so full-vehicle runs that used to take hours finish in minutes.</p>
 
 <ul class="research__stats">
-  <li><span class="research__stat-num">3.9 h &rarr; 3.4 s</span><span class="research__stat-label">single-tire simulation: high-fidelity soil model vs. proposed model</span></li>
-  <li><span class="research__stat-num">5.4 h &rarr; 24 min</span><span class="research__stat-label">full-vehicle simulation (93% less time)</span></li>
+  <li><span class="research__stat-num">2.7 h &rarr; 2.8 s</span><span class="research__stat-label">single-tire simulation: high-fidelity MPM soil model vs. enhanced (piecewise) model</span></li>
+  <li><span class="research__stat-num">3.2 h &rarr; 21 min</span><span class="research__stat-label">full-vehicle simulation (89% less time)</span></li>
 </ul>
 
 <nav class="research__nav" aria-label="Research sections">
@@ -97,8 +97,8 @@ redirect_from:
 </figure>
 
 <figure class="rfig">
-  <a class="rzoom" href="/images/research/s3_predict14.webp"><img src="/images/research/s3_predict14.webp" width="1600" height="755" loading="lazy" alt="Predicted traction, sinkage and contact stress at 14 kN with the adaptive function model, with computational time comparison"></a>
-  <figcaption><strong>Traction scenario: same accuracy, far cheaper.</strong> Trained on 11 kN and 17 kN cases and predicting 14 kN: training time drops from 68 to 6 min, and simulating the single tire takes 3.4 s instead of 3.9 h for the MPM CT model (99% less; real-time factor 0.58).</figcaption>
+  <a class="rzoom" href="/images/research/s3_predict14.webp"><img src="/images/research/s3_predict14.webp" width="1600" height="755" loading="lazy" alt="Predicted traction, sinkage, contact stress and soil velocity at 14 kN with the adaptive function model"></a>
+  <figcaption><strong>Traction scenario: same accuracy, far cheaper.</strong> Trained on 11 kN and 17 kN cases and predicting 14 kN: training time drops by 92%, and simulating the single tire takes 2.8 s instead of 2.7 h for the MPM CT model.</figcaption>
 </figure>
 
 <details class="rmore">
@@ -120,7 +120,7 @@ redirect_from:
 
 <figure class="rfig">
   <a class="rzoom" href="/images/research/s4_soilcal.webp"><img src="/images/research/s4_soilcal.webp" width="1600" height="755" loading="lazy" alt="Laboratory soil tests, soil sampling at the test site, and the calibrated MPM soil compared with test data"></a>
-  <figcaption><strong>Soil calibration.</strong> Soil from the test site was characterized with laboratory compression, pressure&ndash;sinkage and shear tests (by Dr. Wasfy, AScience); the MPM soil parameters (e.g., cohesion 13 kPa, friction angle 26&deg;) were then fitted to reproduce the test data.</figcaption>
+  <figcaption><strong>Soil calibration.</strong> Soil from the test site was characterized with laboratory compression, pressure&ndash;sinkage and shear tests (by Dr. Wasfy, AScience). The shear tests give a cohesion of 12.9 kPa and a friction angle of 26.2&deg;; I calibrated the remaining MPM soil parameters to reproduce the compression and pressure&ndash;sinkage test data.</figcaption>
 </figure>
 
 <figure class="rfig">
@@ -129,8 +129,8 @@ redirect_from:
 </figure>
 
 <figure class="rfig">
-  <a class="rzoom" href="/images/research/s4_caseb.webp"><img src="/images/research/s4_caseb.webp" width="1600" height="781" loading="lazy" alt="Case B prediction: vehicle lateral velocity, yaw rate and tire forces compared with test data, with computational time"></a>
-  <figcaption><strong>Case B prediction:</strong> vehicle response and tire forces versus test data. The simulation takes <strong>24 min instead of 5.4 h</strong> with the MPM CT model (93% reduction), which makes many closed-loop virtual test runs practical.</figcaption>
+  <a class="rzoom" href="/images/research/s4_caseb.webp"><img src="/images/research/s4_caseb.webp" width="1600" height="704" loading="lazy" alt="Case B prediction: vehicle lateral velocity, yaw rate and tire forces compared with test data"></a>
+  <figcaption><strong>Case B prediction:</strong> vehicle response and tire forces versus test data. The simulation takes <strong>21 min instead of 3.2 h</strong> with the MPM CT model (89% reduction), which makes many closed-loop virtual test runs practical.</figcaption>
 </figure>
 
 <details class="rmore">
@@ -180,8 +180,8 @@ redirect_from:
 <h2><span class="research__num">6</span> Summary</h2>
 <ul class="research__summary">
   <li><strong>Hybrid CT&ndash;ST model.</strong> A neural network learns transient contact stresses from high-fidelity soil simulations and supplies them to fast ST-style kinematics.</li>
-  <li><strong>Adaptive piecewise function.</strong> Predicting a few control points instead of every grid point cut single-tire simulation from 3.9 h to 3.4 s and training from 68 to 6 min.</li>
-  <li><strong>Full-vehicle validation.</strong> With laboratory-calibrated soil, the model predicts the vehicle response of field tests, in 24 min instead of 5.4 h.</li>
+  <li><strong>Adaptive piecewise function.</strong> Predicting a few control points instead of every grid point cut single-tire simulation from 2.7 h to 2.8 s and training time by 92%.</li>
+  <li><strong>Full-vehicle validation.</strong> With laboratory-calibrated soil, the model predicts the vehicle response of field tests, in 21 min instead of 3.2 h.</li>
   <li><strong>Closed-loop virtual testing.</strong> Coupled with the UMich MPC, it shows that rigid-ground simulation misses the response of the vehicle on deformable terrain.</li>
 </ul>
 </section>
@@ -189,8 +189,8 @@ redirect_from:
 <section class="research__section" id="publications">
 <h2>Publications &amp; Presentations</h2>
 <ol class="research__pubs">
-  <li>D.-C. Liu, K. Yamashita, P. Jayakumar, J. Yang, and H. Sugiyama, &ldquo;Grid-Based Data-Driven Transient Tire&ndash;Soil Contact Model Bridging Computational and Classical Terramechanics Models,&rdquo; <em>ASME Journal of Computational and Nonlinear Dynamics</em>, 21(1), 011007, 2026. <a href="https://doi.org/10.1115/1.4069963" target="_blank" rel="noopener noreferrer">doi:10.1115/1.4069963</a></li>
-  <li>K. Homma, D.-C. Liu, T. Ersal, P. Jayakumar, J. Yang, and H. Sugiyama, &ldquo;Transient Tire-Soil Contact Model Using Enhanced Grid-Based Data-Driven Approach for Virtual Testing of Off-Road Mobility Systems,&rdquo; <em>Multibody System Dynamics</em>, 68, 861&ndash;893, 2026. <a href="https://doi.org/10.1007/s11044-026-10196-z" target="_blank" rel="noopener noreferrer">doi:10.1007/s11044-026-10196-z</a></li>
+  <li>D.-C. Liu, H. Yamashita, P. Jayakumar, X. Yang, and H. Sugiyama, &ldquo;Grid-Based Data-Driven Transient Tire&ndash;Soil Contact Model Bridging Computational and Classical Terramechanics Models,&rdquo; <em>ASME Journal of Computational and Nonlinear Dynamics</em>, 21(1), 011007, 2026. <a href="https://doi.org/10.1115/1.4069963" target="_blank" rel="noopener noreferrer">doi:10.1115/1.4069963</a></li>
+  <li>T. Homma, D.-C. Liu, T. Ersal, P. Jayakumar, X. Yang, and H. Sugiyama, &ldquo;Transient Tire-Soil Contact Model Using Enhanced Grid-Based Data-Driven Approach for Virtual Testing of Off-Road Mobility Systems,&rdquo; <em>Multibody System Dynamics</em>, 68, 861&ndash;893, 2026. <a href="https://doi.org/10.1007/s11044-026-10196-z" target="_blank" rel="noopener noreferrer">doi:10.1007/s11044-026-10196-z</a></li>
 </ol>
 <h3 class="research__h3">Presentations</h3>
 <ul class="research__pubs">
