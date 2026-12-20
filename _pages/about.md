@@ -24,7 +24,7 @@ Education
 Skills
 ======
 * **Mechanical design / dynamics:** suspension and steering, packaging, tire dynamics, drawings and GD&T
-* **Simulation:** ADAMS/Car, CarSim, Project Chrono, Simpack, MotionView
+* **Simulation:** ADAMS/Car, CarSim, Project Chrono, Simpack, MotionView, KISSsoft, Romax
 * **CAD / CAE:** CATIA, Creo (Pro/E), SolidWorks, NX, Abaqus, Ansys
 * **Programming / data analysis:** Python, MATLAB, Simulink, ROS/ROS2, Fortran, C++
 
