@@ -13,7 +13,7 @@ excerpt: "A ROS 2 platform for vision-guided manipulation: UR5 arm, gripper, for
 
 <div class="research">
 
-<p class="project__meta"><strong>Role:</strong> Graduate Research Assistant, the only developer on the project &ensp;|&ensp; <strong>Period:</strong> Sep 2023 &ndash; Jun 2024<br><strong>Where:</strong> Networked Control Robotics Lab, NYCU, Taiwan, in an industry&ndash;academia project with ITRI (Industrial Technology Research Institute)<br><strong>Tools:</strong> ROS 2 Humble &middot; MoveIt 2 &middot; Python &middot; C++ &middot; OpenCV &middot; MATLAB &middot; ZED SDK &middot; AprilTag &middot; YOLOv8 &middot; Ubuntu 22.04</p>
+<p class="project__meta"><strong>Role:</strong> Graduate Research Assistant, the only developer on the project &ensp;|&ensp; <strong>Period:</strong> Sep 2023 &ndash; Jun 2024<br><strong>Where:</strong> Networked Control Robotics Lab, NYCU, Taiwan, in an industry&ndash;academia project with ITRI (Industrial Technology Research Institute)<br><strong>Tools:</strong> ROS 2 Humble &middot; MoveIt 2 &middot; Gazebo &middot; Python &middot; C++ &middot; OpenCV &middot; MATLAB &middot; ZED SDK &middot; AprilTag &middot; YOLOv8 &middot; Ubuntu 22.04</p>
 
 <p class="research__intro">Factories that build many customized products spend a lot of time making and swapping fixtures. This project works toward a robot that finds and holds parts by itself using vision and force sensing, so a production line needs less re-adjustment. I built the <strong>first stage</strong>: the complete robot platform, the calibration that lets the robot act on what the camera sees, and object detection for the parts.</p>
 
@@ -123,7 +123,7 @@ excerpt: "A ROS 2 platform for vision-guided manipulation: UR5 arm, gripper, for
 
 <section class="research__section" id="control">
 <h2><span class="research__num">3</span> Arm &amp; Gripper Control</h2>
-<p class="research__lead">I set up the UR5 with the ROS 2 driver and MoveIt 2. The arm can be commanded by joint angles, by an end-effector pose, or by a relative Cartesian move, and MoveIt 2 plans the path. When the arm arrives, a command on a ROS 2 topic sets the gripper&rsquo;s opening width and grip force.</p>
+<p class="research__lead">I set up the UR5 with the ROS 2 driver and MoveIt 2, and simulated the workcell in a Gazebo virtual environment. The arm can be commanded by joint angles, by an end-effector pose, or by a relative Cartesian move, and MoveIt 2 plans the path. When the arm arrives, a command on a ROS 2 topic sets the gripper&rsquo;s opening width and grip force.</p>
 
 <figure class="rfig rvid">
   <video controls muted loop playsinline preload="none" data-autoplay poster="/files/projects/p_ros2_demo.jpg" width="960" height="540"><source src="/files/projects/p_ros2_demo.mp4" type="video/mp4"></video>
